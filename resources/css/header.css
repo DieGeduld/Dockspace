@@ -3,121 +3,131 @@
  */
 
 .site-header {
-  @apply sticky top-0 bg-white z-50;
-  @apply border-b border-gray-100;
-  
-  .header-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-  }
-  
-  .header-inner {
-    @apply flex justify-between items-center h-16;
-  }
-  
-  /* Logo */
-  .site-logo {
-    @apply text-xl font-bold tracking-tight;
-    @apply text-boxx-gray hover:text-gray-600 transition-colors;
-    
-    img {
-      @apply h-8 w-auto;
+    @apply sticky top-0 bg-white z-50;
+    @apply border-b border-gray-100;
+
+    .header-container {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
     }
-  }
-  
-  /* Desktop Navigation */
-  .nav-desktop {
-    @apply hidden md:flex items-center space-x-8;
-    
-    a {
-      @apply text-sm tracking-wide;
-      @apply hover:text-gray-600 transition-colors;
+
+    .header-inner {
+        @apply flex justify-between items-center h-16;
     }
-    
-    .nav-separator {
-      @apply text-gray-300;
+
+    /* Logo */
+    .site-logo {
+        @apply text-xl font-bold tracking-tight;
+        @apply text-boxx-gray hover:text-gray-600 transition-colors;
+
+        img {
+            @apply h-8 w-auto;
+        }
     }
-    
-    .nav-item {
-      @apply relative;
-      
-      &::after {
-        content: '';
-        @apply absolute bottom-0 left-0 right-0 h-0.5;
-        @apply bg-boxx-gray scale-x-0 transition-transform origin-left;
-      }
-      
-      &:hover::after,
-      &.active::after {
-        @apply scale-x-100;
-      }
+
+    /* Desktop Navigation */
+    .nav-desktop {
+        @apply hidden md:flex items-center space-x-8;
+
+        a {
+            @apply text-sm tracking-wide;
+            @apply hover:text-gray-600 transition-colors;
+        }
+
+        .nav-separator {
+            @apply text-gray-300;
+        }
+
+        .nav-item {
+            @apply relative;
+
+            &::after {
+                content: '';
+                @apply absolute bottom-0 left-0 right-0 h-0.5;
+                @apply bg-boxx-gray scale-x-0 transition-transform origin-left;
+            }
+
+            &:hover::after,
+            &.active::after {
+                @apply scale-x-100;
+            }
+        }
     }
-  }
-  
-  /* Mobile Menu Button */
-  .nav-toggle {
-    @apply md:hidden p-2;
-    @apply focus:outline-none focus:ring-2 focus:ring-boxx-gray focus:ring-offset-2;
-    
-    svg {
-      @apply w-6 h-6;
+
+    /* Mobile Menu Button */
+    .nav-toggle {
+        @apply md:hidden p-2;
+        @apply focus:outline-none focus:ring-2 focus:ring-boxx-gray focus:ring-offset-2;
+
+        svg {
+            @apply w-6 h-6;
+        }
     }
-  }
-  
-  /* Mobile Navigation */
-  .nav-mobile {
-    @apply md:hidden pb-4;
-    @apply hidden;
-    
-    &.active {
-      @apply block;
+
+    /* Mobile Navigation */
+    .nav-mobile {
+        @apply md:hidden pb-4;
+        @apply hidden;
+
+        &.active {
+            @apply block;
+        }
+
+        .nav-mobile-inner {
+            @apply flex flex-col space-y-3;
+        }
+
+        a {
+            @apply text-sm tracking-wide py-2;
+            @apply hover:text-gray-600 transition-colors;
+        }
     }
-    
-    .nav-mobile-inner {
-      @apply flex flex-col space-y-3;
-    }
-    
-    a {
-      @apply text-sm tracking-wide py-2;
-      @apply hover:text-gray-600 transition-colors;
-    }
-  }
 }
 
 /* Header with scroll effect */
 .site-header--scrolled {
-  @apply shadow-sm;
+    @apply shadow-sm;
 }
 
 /* Transparent header (for hero pages) */
 .site-header--transparent {
-  @apply absolute w-full bg-transparent border-transparent;
-  
-  .site-logo,
-  .nav-desktop a,
-  .nav-toggle {
-    @apply text-white;
-  }
-  
-  &.site-header--scrolled {
-    @apply fixed bg-white border-gray-100;
-    
+    @apply absolute w-full bg-transparent border-transparent;
+
     .site-logo,
     .nav-desktop a,
     .nav-toggle {
-      @apply text-boxx-gray;
+        @apply text-white;
     }
-  }
+
+    &.site-header--scrolled {
+        @apply fixed bg-white border-gray-100;
+
+        .site-logo,
+        .nav-desktop a,
+        .nav-toggle {
+            @apply text-boxx-gray;
+        }
+    }
 }
 
 /* Hamburger menu styles (if using hamburgers.css) */
 .hamburger {
-  @apply p-2;
-  
-  &.is-active {
-    .hamburger-inner,
-    .hamburger-inner::before,
-    .hamburger-inner::after {
-      @apply bg-boxx-gray;
+    @apply p-2;
+
+    &.is-active {
+
+        .hamburger-inner,
+        .hamburger-inner::before,
+        .hamburger-inner::after {
+            @apply bg-boxx-gray;
+        }
     }
-  }
+}
+
+/* Custom Mobile Menu Logic */
+.mobile-menu {
+    /* Hidden by default via utility class 'hidden' in HTML */
+
+    &.active {
+        @apply block;
+    }
 }

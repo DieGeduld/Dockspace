@@ -6,10 +6,14 @@
     @php(do_action('get_header'))
     @php(wp_head())
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
   </head>
 
-  <body @php(body_class())>
+  <body @php(body_class('font-sans text-boxx-gray'))>
     @php(wp_body_open())
 
     <div id="app">
