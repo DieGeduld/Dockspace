@@ -137,6 +137,34 @@ add_action('after_setup_theme', function () {
 }, 20);
 
 /**
+ * Inject Dynamic Styles and Scripts from Theme Options
+ */
+add_action('wp_head', function () {
+    if (!function_exists('get_field')) {
+        return;
+    }
+
+    // 1. Output Font Embed Code
+    $embed_code = get_field('font_embed_code', 'option');
+    if ($embed_code) {
+        echo $embed_code;
+    }
+
+    // 2. Output CSS Variables
+    $primary = get_field('color_primary', 'option') ?: '#333333';
+    $secondary = get_field('color_secondary', 'option') ?: '#f5f5f5';
+    $font_base = get_field('font_family_base', 'option') ?: '"Open Sans", sans-serif';
+    $font_heading = get_field('font_family_heading', 'option') ?: $font_base;
+
+    echo "<style>:root {
+        --color-boxx-gray: {$primary};
+        --color-boxx-light: {$secondary};
+        --font-sans: {$font_base};
+        --font-heading: {$font_heading};
+    }</style>";
+}, 10);
+
+/**
  * Register the theme sidebars.
  *
  * @return void
@@ -165,5 +193,17 @@ add_action('widgets_init', function () {
  * Register ACF Flexible Content Fields
  */
 if (function_exists('acf_add_local_field_group')) {
+    
+    // Register Options Page
+    if (function_exists('acf_add_options_page')) {
+        acf_add_options_page([
+            'page_title'    => 'Theme Einstellungen',
+            'menu_title'    => 'Theme Einstellungen',
+            'menu_slug'     => 'theme-settings',
+            'capability'    => 'edit_theme_options',
+            'redirect'      => false
+        ]);
+    }
+
     require_once get_theme_file_path('app/acf-fields.php');
 }

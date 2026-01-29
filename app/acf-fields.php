@@ -850,4 +850,116 @@ add_action('acf/init', function() {
         'hide_on_screen' => ['the_content'],
         'active' => true,
     ]);
+
+    // Theme Settings Field Group
+    acf_add_local_field_group([
+        'key' => 'group_theme_settings',
+        'title' => 'Globale Einstellungen',
+        'fields' => [
+            // TAB: Farben
+            [
+                'key' => 'field_tab_colors',
+                'label' => 'Farben',
+                'type' => 'tab',
+            ],
+            [
+                'key' => 'field_color_primary',
+                'label' => 'Primärfarbe (Boxx Gray)',
+                'name' => 'color_primary',
+                'type' => 'color_picker',
+                'default_value' => '#333333',
+            ],
+            [
+                'key' => 'field_color_secondary',
+                'label' => 'Sekundärfarbe (Boxx Light)',
+                'name' => 'color_secondary',
+                'type' => 'color_picker',
+                'default_value' => '#f5f5f5',
+            ],
+            
+            // TAB: Typografie
+            [
+                'key' => 'field_tab_typography',
+                'label' => 'Typografie',
+                'type' => 'tab',
+            ],
+            [
+                'key' => 'field_font_embed_code',
+                'label' => 'Fonts Embed Code',
+                'name' => 'font_embed_code',
+                'type' => 'textarea',
+                'instructions' => 'z.B. der <link> Code von Google Fonts',
+                'rows' => 3,
+            ],
+            [
+                'key' => 'field_font_family_base',
+                'label' => 'Schriftart (Basis)',
+                'name' => 'font_family_base',
+                'type' => 'text',
+                'default_value' => '"Open Sans", sans-serif',
+                'instructions' => 'CSS value, e.g. "Open Sans", sans-serif',
+            ],
+            [
+                'key' => 'field_font_family_heading',
+                'label' => 'Schriftart (Überschriften)',
+                'name' => 'font_family_heading',
+                'type' => 'text',
+                'default_value' => '"Open Sans", sans-serif',
+            ],
+
+            // TAB: Footer
+            [
+                'key' => 'field_tab_footer',
+                'label' => 'Footer',
+                'type' => 'tab',
+            ],
+            [
+                'key' => 'field_footer_copyright',
+                'label' => 'Copyright Text',
+                'name' => 'footer_copyright',
+                'type' => 'text',
+                'instructions' => 'Verwende {year} für das aktuelle Jahr',
+                'default_value' => '© boxx office {year}',
+            ],
+            [
+                'key' => 'field_footer_social',
+                'label' => 'Social Media Links',
+                'name' => 'footer_social',
+                'type' => 'repeater',
+                'button_label' => 'Netzwerk hinzufügen',
+                'sub_fields' => [
+                    [
+                        'key' => 'field_social_network',
+                        'label' => 'Netzwerk',
+                        'name' => 'network',
+                        'type' => 'select',
+                        'choices' => [
+                            'instagram' => 'Instagram',
+                            'facebook' => 'Facebook',
+                            'linkedin' => 'LinkedIn',
+                            'youtube' => 'YouTube',
+                            'twitter' => 'X (Twitter)',
+                        ],
+                    ],
+                    [
+                        'key' => 'field_social_url',
+                        'label' => 'URL',
+                        'name' => 'url',
+                        'type' => 'url',
+                    ],
+                ]
+            ],
+        ],
+        'location' => [
+            [
+                [
+                    'param' => 'options_page',
+                    'operator' => '==',
+                    'value' => 'theme-settings',
+                ],
+            ],
+        ],
+        'active' => true,
+        'menu_order' => 1,
+    ]);
 });
