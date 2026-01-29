@@ -17,7 +17,7 @@
     /* Logo */
     .site-logo {
         @apply text-xl font-bold tracking-tight;
-        @apply text-boxx-gray hover:text-gray-600 transition-colors;
+        @apply text-primary hover:text-gray-600 transition-colors;
 
         img {
             @apply h-8 w-auto;
@@ -43,7 +43,7 @@
             &::after {
                 content: '';
                 @apply absolute bottom-0 left-0 right-0 h-0.5;
-                @apply bg-boxx-gray scale-x-0 transition-transform origin-left;
+                @apply bg-primary scale-x-0 transition-transform origin-left;
             }
 
             &:hover::after,
@@ -56,7 +56,7 @@
     /* Mobile Menu Button */
     .nav-toggle {
         @apply md:hidden p-2;
-        @apply focus:outline-none focus:ring-2 focus:ring-boxx-gray focus:ring-offset-2;
+        @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
 
         svg {
             @apply w-6 h-6;
@@ -104,7 +104,7 @@
         .site-logo,
         .nav-desktop a,
         .nav-toggle {
-            @apply text-boxx-gray;
+            @apply text-primary;
         }
     }
 }
@@ -118,7 +118,7 @@
         .hamburger-inner,
         .hamburger-inner::before,
         .hamburger-inner::after {
-            @apply bg-boxx-gray;
+            @apply bg-primary;
         }
     }
 }

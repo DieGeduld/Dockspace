@@ -3,9 +3,9 @@
 @source "../../app/";
 
 @theme {
-    --color-boxx-gray: #333333;
-    --color-boxx-light: #f5f5f5;
-    --font-sans: "Open Sans", sans-serif;
+    --color-primary: var(--theme-color-primary, #333333);
+    --color-secondary: var(--theme-color-secondary, #f5f5f5);
+    --font-sans: var(--theme-font-sans);
 }
 
 /**

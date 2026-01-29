@@ -1,8 +1,7 @@
 /**
  * Font definitions
  * 
- * Using Google Fonts: Open Sans
- * Include this in your head via CDN or download locally
+ * Using Dynamic Fonts from Theme Settings
  */
 
 /* Google Fonts Import (alternative to CDN link in head) */
@@ -40,17 +39,17 @@
 
 /* Font utility classes */
 .font-light {
-  font-weight: 300;
+    font-weight: 300;
 }
 
 .font-normal {
-  font-weight: 400;
+    font-weight: 400;
 }
 
 .font-semibold {
-  font-weight: 600;
+    font-weight: 600;
 }
 
 .font-bold {
-  font-weight: 700;
+    font-weight: 700;
 }

@@ -8,7 +8,7 @@
 
 /* Testimonial Card */
 .testimonial-card {
-    @apply bg-boxx-light rounded-lg p-6 md:p-8;
+    @apply bg-secondary rounded-lg p-6 md:p-8;
     @apply transition-shadow duration-300;
 
     &:hover {
@@ -34,7 +34,7 @@
         @apply ml-4;
 
         .author-name {
-            @apply font-semibold text-boxx-gray;
+            @apply font-semibold text-primary;
         }
 
         .author-position {
@@ -96,10 +96,10 @@
             @apply bottom-0;
 
             .swiper-pagination-bullet {
-                @apply bg-boxx-gray/30;
+                @apply bg-primary/30;
 
                 &.swiper-pagination-bullet-active {
-                    @apply bg-boxx-gray;
+                    @apply bg-primary;
                 }
             }
         }

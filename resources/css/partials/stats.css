@@ -24,7 +24,7 @@
 
 /* Dark background */
 .module-stats--dark {
-    @apply bg-boxx-gray text-white;
+    @apply bg-primary text-white;
 
     .stat-label {
         @apply text-white/70;
@@ -33,7 +33,7 @@
 
 /* Light background */
 .module-stats--light {
-    @apply bg-boxx-light text-boxx-gray;
+    @apply bg-secondary text-primary;
 
     .stat-label {
         @apply text-gray-600;

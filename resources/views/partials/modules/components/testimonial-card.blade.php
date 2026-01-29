@@ -6,7 +6,7 @@
   $rating = $item['rating'] ?? 5;
 @endphp
 
-<div class="testimonial-card bg-boxx-light rounded-lg p-6 md:p-8">
+<div class="testimonial-card bg-secondary rounded-lg p-6 md:p-8">
   <div class="flex items-center mb-4">
     {{-- Avatar --}}
     @if($avatar)

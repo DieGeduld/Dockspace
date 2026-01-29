@@ -856,6 +856,76 @@ add_action('acf/init', function() {
         'key' => 'group_theme_settings',
         'title' => 'Globale Einstellungen',
         'fields' => [
+            // TAB: Identität / Header
+            [
+                'key' => 'field_tab_identity',
+                'label' => 'Identität & Header',
+                'type' => 'tab',
+            ],
+            [
+                'key' => 'field_logo_type',
+                'label' => 'Logo Typ',
+                'name' => 'logo_type',
+                'type' => 'button_group',
+                'choices' => [
+                    'text' => 'Text',
+                    'image' => 'Bild / Logo',
+                ],
+                'default_value' => 'text',
+            ],
+            [
+                'key' => 'field_company_name',
+                'label' => 'Firmenname (Text Logo)',
+                'name' => 'company_name',
+                'type' => 'text',
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_logo_type',
+                            'operator' => '==',
+                            'value' => 'text',
+                        ],
+                    ],
+                ],
+                'default_value' => 'Company Name',
+            ],
+            [
+                'key' => 'field_logo_image',
+                'label' => 'Logo Bild',
+                'name' => 'logo_image',
+                'type' => 'image',
+                'return_format' => 'array',
+                'preview_size' => 'medium',
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_logo_type',
+                            'operator' => '==',
+                            'value' => 'image',
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'key' => 'field_logo_height',
+                'label' => 'Logo Höhe (px)',
+                'name' => 'logo_height',
+                'type' => 'number',
+                'append' => 'px',
+                'default_value' => 40,
+                'min' => 20,
+                'max' => 150,
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_logo_type',
+                            'operator' => '==',
+                            'value' => 'image',
+                        ],
+                    ],
+                ],
+            ],
+
             // TAB: Farben
             [
                 'key' => 'field_tab_colors',
@@ -864,14 +934,14 @@ add_action('acf/init', function() {
             ],
             [
                 'key' => 'field_color_primary',
-                'label' => 'Primärfarbe (Boxx Gray)',
+                'label' => 'Primärfarbe (Text / Dunkel)',
                 'name' => 'color_primary',
                 'type' => 'color_picker',
                 'default_value' => '#333333',
             ],
             [
                 'key' => 'field_color_secondary',
-                'label' => 'Sekundärfarbe (Boxx Light)',
+                'label' => 'Sekundärfarbe (Hintergrund / Hell)',
                 'name' => 'color_secondary',
                 'type' => 'color_picker',
                 'default_value' => '#f5f5f5',
@@ -884,27 +954,86 @@ add_action('acf/init', function() {
                 'type' => 'tab',
             ],
             [
-                'key' => 'field_font_embed_code',
-                'label' => 'Fonts Embed Code',
-                'name' => 'font_embed_code',
+                'key' => 'field_font_source',
+                'label' => 'Schriftart-Quelle',
+                'name' => 'font_source',
+                'type' => 'select',
+                'choices' => [
+                    'google' => 'Google Font',
+                    'custom' => 'Custom / Manuell',
+                ],
+                'default_value' => 'google',
+            ],
+            
+            // Google Font Fields
+            [
+                'key' => 'field_font_google_name',
+                'label' => 'Google Font Name',
+                'name' => 'font_google_name',
+                'type' => 'text',
+                'instructions' => 'Exakter Name der Schriftart bei Google Fonts (z.B. "Open Sans" oder "Roboto").',
+                'default_value' => 'Open Sans',
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_font_source',
+                            'operator' => '==',
+                            'value' => 'google',
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'key' => 'field_font_google_weights',
+                'label' => 'Schriftschnitte (Weights)',
+                'name' => 'font_google_weights',
+                'type' => 'text',
+                'instructions' => 'Gewünschte Schnitte mit Strichpunkt getrennt (z.B. 400;600;700). <br>Standard für Regular ist 400, Bold ist 700.',
+                'default_value' => '400;600;700',
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_font_source',
+                            'operator' => '==',
+                            'value' => 'google',
+                        ],
+                    ],
+                ],
+            ],
+
+            // Custom Font Fields
+            [
+                'key' => 'field_font_custom_name',
+                'label' => 'CSS Font-Family Name',
+                'name' => 'font_custom_name',
+                'type' => 'text',
+                'instructions' => 'Der CSS-Wert für font-family (z.B. "My Custom Font", sans-serif).',
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_font_source',
+                            'operator' => '==',
+                            'value' => 'custom',
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'key' => 'field_font_custom_embed',
+                'label' => 'Eigenen Embed Code nutzen',
+                'name' => 'font_custom_embed',
                 'type' => 'textarea',
-                'instructions' => 'z.B. der <link> Code von Google Fonts',
+                'instructions' => 'Falls benötigt: <link> Tag oder @font-face CSS.',
                 'rows' => 3,
-            ],
-            [
-                'key' => 'field_font_family_base',
-                'label' => 'Schriftart (Basis)',
-                'name' => 'font_family_base',
-                'type' => 'text',
-                'default_value' => '"Open Sans", sans-serif',
-                'instructions' => 'CSS value, e.g. "Open Sans", sans-serif',
-            ],
-            [
-                'key' => 'field_font_family_heading',
-                'label' => 'Schriftart (Überschriften)',
-                'name' => 'font_family_heading',
-                'type' => 'text',
-                'default_value' => '"Open Sans", sans-serif',
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_font_source',
+                            'operator' => '==',
+                            'value' => 'custom',
+                        ],
+                    ],
+                ],
             ],
 
             // TAB: Footer
@@ -919,7 +1048,7 @@ add_action('acf/init', function() {
                 'name' => 'footer_copyright',
                 'type' => 'text',
                 'instructions' => 'Verwende {year} für das aktuelle Jahr',
-                'default_value' => '© boxx office {year}',
+                'default_value' => '© company {year}',
             ],
             [
                 'key' => 'field_footer_social',

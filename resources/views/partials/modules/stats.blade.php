@@ -5,10 +5,10 @@
   $animate = get_sub_field('animate');
   
   $bg_classes = match($background) {
-    'dark' => 'bg-boxx-gray text-white',
-    'light' => 'bg-boxx-light text-boxx-gray',
+    'dark' => 'bg-primary text-white',
+    'light' => 'bg-secondary text-primary',
     'primary' => 'bg-primary text-white',
-    default => 'bg-boxx-gray text-white'
+    default => 'bg-primary text-white'
   };
   
   $label_classes = match($background) {

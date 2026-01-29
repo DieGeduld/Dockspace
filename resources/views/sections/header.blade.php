@@ -1,8 +1,23 @@
-<header class="sticky top-0 bg-white z-50 border-b border-gray-100 font-sans text-boxx-gray">
+<header class="sticky top-0 bg-white z-50 border-b border-gray-100 font-sans text-primary">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
           <!-- Logo -->
-          <a href="{{ home_url('/') }}" class="text-xl font-bold tracking-tight">boxx office</a>
+          <a href="{{ home_url('/') }}" class="flex items-center shrink-0">
+            @php
+                $logoType = get_field('logo_type', 'option') ?: 'text';
+            @endphp
+
+            @if($logoType === 'image' && ($logoId = get_field('logo_image', 'option')))
+                @php
+                    $logoHeight = get_field('logo_height', 'option') ?: 40;
+                @endphp
+                <img src="{{ $logoId['url'] }}" alt="{{ $logoId['alt'] ?: get_bloginfo('name') }}" class="h-auto w-auto" style="max-height: {{ $logoHeight }}px;">
+            @else
+                <span class="text-xl font-bold tracking-tight">
+                    {{ get_field('company_name', 'option') ?: get_bloginfo('name') }}
+                </span>
+            @endif
+          </a>
           
           <!-- Desktop Navigation -->
           <!-- Desktop Navigation -->

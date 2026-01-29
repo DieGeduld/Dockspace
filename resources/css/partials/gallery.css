@@ -28,7 +28,7 @@
     }
     
     &:focus-visible {
-      @apply ring-2 ring-boxx-gray ring-offset-2;
+      @apply ring-2 ring-primary ring-offset-2;
     }
   }
 }
@@ -60,7 +60,7 @@
     /* Navigation */
     .swiper-button-prev,
     .swiper-button-next {
-      @apply text-boxx-gray;
+      @apply text-primary;
       
       &::after {
         font-size: 1.5rem;
@@ -69,10 +69,10 @@
     
     /* Pagination */
     .swiper-pagination-bullet {
-      @apply bg-boxx-gray;
+      @apply bg-primary;
       
       &.swiper-pagination-bullet-active {
-        @apply bg-boxx-gray;
+        @apply bg-primary;
       }
     }
   }

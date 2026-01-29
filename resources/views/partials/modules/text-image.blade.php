@@ -9,8 +9,8 @@
   
   $bg_classes = match($background) {
     'white' => 'bg-white',
-    'light' => 'bg-boxx-light',
-    'dark' => 'bg-boxx-gray text-white',
+    'light' => 'bg-secondary',
+    'dark' => 'bg-primary text-white',
     default => 'bg-white'
   };
   
@@ -49,7 +49,7 @@
         @if($button)
           <a 
             href="{{ $button['url'] }}" 
-            class="inline-block mt-6 px-6 py-3 bg-boxx-gray text-white font-semibold rounded-lg hover:bg-gray-700 transition-colors"
+            class="inline-block mt-6 px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-gray-700 transition-colors"
             @if($button['target']) target="{{ $button['target'] }}" @endif
           >
             {{ $button['title'] }}

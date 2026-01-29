@@ -24,7 +24,7 @@
 
     /* Dot/Marker */
     .timeline-dot {
-        @apply absolute w-4 h-4 bg-boxx-gray rounded-full z-10;
+        @apply absolute w-4 h-4 bg-primary rounded-full z-10;
         @apply left-4 md:left-1/2 -translate-x-1/2;
         @apply mt-1.5;
 

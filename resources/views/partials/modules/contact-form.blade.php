@@ -152,7 +152,7 @@
         <div>
           <button 
             type="submit"
-            class="w-full md:w-auto px-8 py-3 bg-boxx-gray text-white font-semibold rounded-lg hover:bg-gray-700 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-gray-400"
+            class="w-full md:w-auto px-8 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-gray-700 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-gray-400"
           >
             Nachricht senden
           </button>

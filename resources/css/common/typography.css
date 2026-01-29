@@ -80,7 +80,7 @@ li {
 
 /* Blockquote */
 blockquote {
-  @apply pl-4 border-l-4 border-boxx-gray italic;
+  @apply pl-4 border-l-4 border-primary italic;
 }
 
 /* Code */

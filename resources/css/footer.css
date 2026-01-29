@@ -3,7 +3,7 @@
  */
 
 .site-footer {
-  @apply bg-boxx-light py-8 mt-8;
+  @apply bg-secondary py-8 mt-8;
   
   .footer-container {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
@@ -67,7 +67,7 @@
       @apply space-y-2;
       
       li a {
-        @apply text-sm text-gray-600 hover:text-boxx-gray transition-colors;
+        @apply text-sm text-gray-600 hover:text-primary transition-colors;
       }
     }
   }
@@ -82,7 +82,7 @@
       }
       
       button {
-        @apply px-4 py-2 bg-boxx-gray text-white rounded-lg;
+        @apply px-4 py-2 bg-primary text-white rounded-lg;
         @apply hover:bg-gray-700 transition-colors;
       }
     }
@@ -91,7 +91,7 @@
 
 /* Dark footer variant */
 .site-footer--dark {
-  @apply bg-boxx-gray text-white;
+  @apply bg-primary text-white;
   
   .footer-contact a {
     @apply hover:text-white/70;

@@ -81,7 +81,7 @@
 
 /* Accessible focus states */
 .faq-toggle:focus-visible {
-  @apply outline-none ring-2 ring-boxx-gray ring-offset-2;
+  @apply outline-none ring-2 ring-primary ring-offset-2;
 }
 
 /* Animation variant: Slide */

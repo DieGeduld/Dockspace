@@ -28,7 +28,7 @@
             <div class="flex flex-col {{ $isEven ? 'md:flex-row' : 'md:flex-row-reverse' }} md:items-center w-full">
               
               {{-- Dot --}}
-              <div class="absolute left-4 md:left-1/2 {{ $isHighlight ? 'w-5 h-5 ring-4 ring-gray-100' : 'w-4 h-4' }} bg-boxx-gray rounded-full -translate-x-1/2 mt-1.5 z-10"></div>
+              <div class="absolute left-4 md:left-1/2 {{ $isHighlight ? 'w-5 h-5 ring-4 ring-gray-100' : 'w-4 h-4' }} bg-primary rounded-full -translate-x-1/2 mt-1.5 z-10"></div>
               
               {{-- Content --}}
               <div class="ml-12 md:ml-0 md:w-1/2 {{ $isEven ? 'md:pr-12 md:text-right' : 'md:pl-12 md:text-left' }}">

@@ -14,7 +14,7 @@
     }
     
     strong {
-      @apply text-boxx-gray;
+      @apply text-primary;
     }
   }
   
@@ -34,7 +34,7 @@
 }
 
 /* Dark background variant */
-.module-text-image.bg-boxx-gray {
+.module-text-image.bg-primary {
   .prose {
     @apply text-white/80;
     

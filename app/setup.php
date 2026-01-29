@@ -144,23 +144,52 @@ add_action('wp_head', function () {
         return;
     }
 
-    // 1. Output Font Embed Code
-    $embed_code = get_field('font_embed_code', 'option');
-    if ($embed_code) {
-        echo $embed_code;
+    // 1. Typography Logic
+    $font_source = get_field('font_source', 'option') ?: 'google';
+    $font_css_value = '"Open Sans", sans-serif'; // Default
+
+    if ($font_source === 'google') {
+        $google_name = get_field('font_google_name', 'option') ?: 'Open Sans';
+        $google_weights = get_field('font_google_weights', 'option') ?: '400;600;700';
+        
+        // Prepare URL
+        $url_name = str_replace(' ', '+', $google_name);
+        $weights_list = str_replace([',', ' '], ';', $google_weights); // Ensure semicolons
+        $weights_list = trim($weights_list, ';'); // Cleanup
+        
+        $font_url = "https://fonts.googleapis.com/css2?family={$url_name}:wght@{$weights_list}&display=swap";
+        
+        // Output Link
+        echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
+        echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
+        echo '<link href="' . esc_url($font_url) . '" rel="stylesheet">';
+        
+        // Set CSS Value
+        $font_css_value = '"' . $google_name . '", sans-serif';
+        
+    } elseif ($font_source === 'custom') {
+        // Output Custom Embed if present
+        $custom_embed = get_field('font_custom_embed', 'option');
+        if ($custom_embed) {
+            echo $custom_embed;
+        }
+        
+        // Get custom name
+        $custom_name = get_field('font_custom_name', 'option');
+        if ($custom_name) {
+            $font_css_value = $custom_name;
+        }
     }
 
     // 2. Output CSS Variables
     $primary = get_field('color_primary', 'option') ?: '#333333';
     $secondary = get_field('color_secondary', 'option') ?: '#f5f5f5';
-    $font_base = get_field('font_family_base', 'option') ?: '"Open Sans", sans-serif';
-    $font_heading = get_field('font_family_heading', 'option') ?: $font_base;
 
     echo "<style>:root {
-        --color-boxx-gray: {$primary};
-        --color-boxx-light: {$secondary};
-        --font-sans: {$font_base};
-        --font-heading: {$font_heading};
+        --theme-color-primary: {$primary};
+        --theme-color-secondary: {$secondary};
+        --theme-font-sans: {$font_css_value};
+        --theme-font-heading: {$font_css_value};
     }</style>";
 }, 10);
 

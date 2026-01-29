@@ -32,11 +32,11 @@
       @apply transition-colors;
       
       &.btn-primary {
-        @apply bg-boxx-gray text-white hover:bg-gray-700;
+        @apply bg-primary text-white hover:bg-gray-700;
       }
       
       &.btn-secondary {
-        @apply border border-gray-300 text-boxx-gray hover:bg-gray-50;
+        @apply border border-gray-300 text-primary hover:bg-gray-50;
       }
     }
   }
@@ -54,7 +54,7 @@
       }
       
       button {
-        @apply px-6 py-3 bg-boxx-gray text-white rounded-r-lg;
+        @apply px-6 py-3 bg-primary text-white rounded-r-lg;
         @apply hover:bg-gray-700 transition-colors;
       }
     }
