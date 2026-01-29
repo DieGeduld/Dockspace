@@ -76,13 +76,18 @@ add_action('after_setup_theme', function () {
     remove_theme_support('block-templates');
 
     /**
+     * Make theme available for translation.
+     */
+    load_theme_textdomain('dockspace', get_template_directory() . '/lang');
+
+    /**
      * Register the navigation menus.
      *
      * @link https://developer.wordpress.org/reference/functions/register_nav_menus/
      */
     register_nav_menus([
-        'header_navigation' => __('Header Menu', 'sage'),
-        'footer_navigation' => __('Footer Menu', 'sage'),
+        'header_navigation' => __('Header Menu', 'dockspace'),
+        'footer_navigation' => __('Footer Menu', 'dockspace'),
     ]);
 
     /**
@@ -207,12 +212,12 @@ add_action('widgets_init', function () {
     ];
 
     register_sidebar([
-        'name' => __('Primary', 'sage'),
+        'name' => __('Primary', 'dockspace'),
         'id' => 'sidebar-primary',
     ] + $config);
 
     register_sidebar([
-        'name' => __('Footer', 'sage'),
+        'name' => __('Footer', 'dockspace'),
         'id' => 'sidebar-footer',
     ] + $config);
 });
@@ -226,8 +231,8 @@ if (function_exists('acf_add_local_field_group')) {
     // Register Options Page
     if (function_exists('acf_add_options_page')) {
         acf_add_options_page([
-            'page_title'    => 'Theme Einstellungen',
-            'menu_title'    => 'Theme Einstellungen',
+            'page_title'    => __('Theme Settings', 'dockspace'),
+            'menu_title'    => __('Theme Settings', 'dockspace'),
             'menu_slug'     => 'theme-settings',
             'capability'    => 'edit_theme_options',
             'redirect'      => false

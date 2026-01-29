@@ -16,7 +16,7 @@
 
     <div id="app">
       <a class="sr-only focus:not-sr-only" href="#main">
-        {{ __('Skip to content', 'sage') }}
+        {{ __('Skip to content', 'dockspace') }}
       </a>
 
       @include('sections.header')
