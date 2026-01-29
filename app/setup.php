@@ -48,7 +48,20 @@ add_filter('admin_head', function () {
 
     echo Vite::withEntryPoints([
         'resources/js/editor.js',
+        'resources/css/editor.css',
     ])->toHtml();
+});
+
+/**
+ * Enqueue Admin Scripts
+ */
+add_action('admin_enqueue_scripts', function () {
+    wp_enqueue_script('dockspace-admin', Vite::asset('resources/js/admin.js'), [], null, true);
+
+    wp_localize_script('dockspace-admin', 'DockspaceAdmin', [
+        'ajaxUrl' => admin_url('admin-ajax.php'),
+        'nonce'   => wp_create_nonce('dockspace_font_check'),
+    ]);
 });
 
 /**
@@ -241,3 +254,38 @@ if (function_exists('acf_add_local_field_group')) {
 
     require_once get_theme_file_path('app/acf-fields.php');
 }
+
+/**
+ * AJAX Handler for Font Checking proxy
+ */
+add_action('wp_ajax_dockspace_check_font', function() {
+    // Check nonce
+    if (!isset($_GET['nonce']) || !wp_verify_nonce($_GET['nonce'], 'dockspace_font_check')) {
+        wp_send_json_error(['message' => 'Invalid nonce'], 403);
+    }
+
+    if (!current_user_can('edit_theme_options')) {
+        wp_send_json_error(['message' => 'Unauthorized'], 403);
+    }
+
+    $slug = sanitize_text_field($_GET['slug'] ?? '');
+    if (!$slug) {
+        wp_send_json_error(['message' => 'No slug provided'], 400);
+    }
+
+    $response = wp_remote_get("https://gwfh.mranftl.com/api/fonts/{$slug}");
+
+    if (is_wp_error($response)) {
+        wp_send_json_error(['message' => $response->get_error_message()], 500);
+    }
+
+    $code = wp_remote_retrieve_response_code($response);
+    if ($code !== 200) {
+        wp_send_json_error(['message' => 'Remote API error'], $code);
+    }
+
+    $body = wp_remote_retrieve_body($response);
+    $data = json_decode($body);
+
+    wp_send_json($data);
+});

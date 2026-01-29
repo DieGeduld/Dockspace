@@ -1,5 +1,3 @@
-# Copyright (C) 2026 Roots
-# This file is distributed under the MIT License.
 msgid ""
 msgstr ""
 "Project-Id-Version: Sage Starter Theme 11.0.1\n"
@@ -11,33 +9,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-01-29T16:40:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: \n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dockspace\n"
-
-#. Theme Name of the theme
-#: style.css
-msgid "Sage Starter Theme"
-msgstr ""
-
-#. Theme URI of the theme
-#: style.css
-msgid "https://roots.io/sage/"
-msgstr ""
-
-#. Description of the theme
-#: style.css
-msgid "Sage is a WordPress starter theme."
-msgstr ""
-
-#. Author of the theme
-#: style.css
-msgid "Roots"
-msgstr ""
-
-#. Author URI of the theme
-#: style.css
-msgid "https://roots.io/"
-msgstr ""
 
 #: app/acf-fields.php:19
 msgid "Page Modules"
@@ -2050,4 +2024,25 @@ msgstr ""
 #: public/build/assets/theme.json
 msgctxt "Font size name"
 msgid "9xl"
+msgstr ""
+
+#. Theme Name of the theme
+#: style.css
+msgid "Dockspace"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+#: style.css
+msgid "https://dockspace.dev"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "A custom WordPress theme built with Sage."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Fabian Wolf"
 msgstr ""

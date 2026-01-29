@@ -970,6 +970,9 @@ add_action('acf/init', function() {
                 'type' => 'text',
                 'instructions' => __('Exact name of the font on Google Fonts (e.g. "Open Sans" or "Roboto").', 'dockspace'),
                 'default_value' => 'Open Sans',
+                'wrapper' => [
+                    'class' => 'acf-google-font-name',
+                ],
                 'conditional_logic' => [
                     [
                         [
@@ -987,6 +990,9 @@ add_action('acf/init', function() {
                 'type' => 'text',
                 'instructions' => __('Desired weights separated by semicolons (e.g. 400;600;700). <br>Standard for Regular is 400, Bold is 700.', 'dockspace'),
                 'default_value' => '400;600;700',
+                'wrapper' => [
+                    'class' => 'acf-google-font-weights',
+                ],
                 'conditional_logic' => [
                     [
                         [
