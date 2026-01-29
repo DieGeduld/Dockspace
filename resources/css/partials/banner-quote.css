@@ -1,0 +1,76 @@
+/**
+ * Banner/Quote Section Styles
+ */
+
+.module-banner-quote {
+    @apply relative w-full overflow-hidden;
+
+    /* Background image */
+    >div:first-child {
+        @apply absolute inset-0;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    /* Parallax effect (optional) */
+    &.parallax {
+        >div:first-child {
+            background-attachment: fixed;
+        }
+    }
+
+    /* Quote styling */
+    blockquote {
+        @apply text-2xl md:text-4xl font-semibold text-white leading-relaxed;
+        @apply border-none pl-0 not-italic;
+        font-style: normal;
+
+        /* Quotation marks */
+        &::before {
+            content: none;
+        }
+    }
+
+    /* Subline */
+    .subline {
+        @apply mt-4 text-white/70 text-lg;
+    }
+}
+
+/* Small variant */
+.module-banner-quote--small {
+    @apply h-[30vh] md:h-[40vh];
+
+    blockquote {
+        @apply text-xl md:text-2xl;
+    }
+}
+
+/* Large variant */
+.module-banner-quote--large {
+    @apply h-[60vh] md:h-[80vh];
+
+    blockquote {
+        @apply text-3xl md:text-5xl lg:text-6xl;
+    }
+}
+
+/* Animation */
+.module-banner-quote {
+
+    blockquote,
+    .subline {
+        @apply transition-opacity duration-500;
+    }
+
+    &[data-aos] {
+        blockquote {
+            transition-delay: 0.2s;
+        }
+
+        .subline {
+            transition-delay: 0.4s;
+        }
+    }
+}

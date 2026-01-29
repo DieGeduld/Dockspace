@@ -1,0 +1,148 @@
+/**
+ * Timeline Section Styles
+ */
+
+.module-timeline {
+    @apply py-16 md:py-24;
+
+    /* Timeline container */
+    .timeline-container {
+        @apply relative;
+    }
+
+    /* Vertical line */
+    .timeline-line {
+        @apply absolute w-0.5 bg-gray-200;
+        @apply left-4 md:left-1/2 top-0 bottom-0;
+        @apply md:-translate-x-1/2;
+    }
+}
+
+/* Timeline Item */
+.timeline-item {
+    @apply relative mb-12 md:mb-16 last:mb-0;
+
+    /* Dot/Marker */
+    .timeline-dot {
+        @apply absolute w-4 h-4 bg-boxx-gray rounded-full z-10;
+        @apply left-4 md:left-1/2 -translate-x-1/2;
+        @apply mt-1.5;
+
+        /* Highlighted item */
+        &--highlight {
+            @apply w-5 h-5 ring-4 ring-gray-100;
+        }
+    }
+
+    /* Content */
+    .timeline-content {
+        @apply ml-12 md:ml-0;
+
+        .timeline-year {
+            @apply text-sm text-gray-500 mb-1;
+        }
+
+        .timeline-title {
+            @apply font-semibold text-lg mb-2;
+        }
+
+        .timeline-description {
+            @apply text-gray-600 text-sm;
+        }
+    }
+
+    /* Image */
+    .timeline-image {
+        @apply hidden md:block;
+        @apply bg-gray-200 h-32 rounded-lg overflow-hidden;
+
+        img {
+            @apply w-full h-full object-cover;
+        }
+    }
+}
+
+/* Alternating layout (desktop) */
+@media (min-width: 768px) {
+    .timeline-item {
+
+        /* Even items: content left, image right */
+        &:nth-child(odd) {
+            .timeline-content {
+                @apply w-1/2 pr-12 text-right;
+            }
+
+            .timeline-image {
+                @apply w-1/2 pl-12;
+            }
+        }
+
+        /* Odd items: image left, content right */
+        &:nth-child(even) {
+            @apply flex-row-reverse;
+
+            .timeline-content {
+                @apply w-1/2 pl-12 text-left;
+            }
+
+            .timeline-image {
+                @apply w-1/2 pr-12;
+            }
+        }
+    }
+}
+
+/* Animation */
+.timeline-item[data-aos] {
+    .timeline-dot {
+        transition: transform 0.3s ease;
+    }
+
+    &.aos-animate {
+        .timeline-dot {
+            transform: translateX(-50%) scale(1.1);
+        }
+    }
+}
+
+/* Staggered animation */
+/* Staggered animation */
+.timeline-item:nth-child(1)[data-aos] {
+    transition-delay: 0.1s;
+}
+
+.timeline-item:nth-child(2)[data-aos] {
+    transition-delay: 0.2s;
+}
+
+.timeline-item:nth-child(3)[data-aos] {
+    transition-delay: 0.3s;
+}
+
+.timeline-item:nth-child(4)[data-aos] {
+    transition-delay: 0.4s;
+}
+
+.timeline-item:nth-child(5)[data-aos] {
+    transition-delay: 0.5s;
+}
+
+.timeline-item:nth-child(6)[data-aos] {
+    transition-delay: 0.6s;
+}
+
+.timeline-item:nth-child(7)[data-aos] {
+    transition-delay: 0.7s;
+}
+
+.timeline-item:nth-child(8)[data-aos] {
+    transition-delay: 0.8s;
+}
+
+.timeline-item:nth-child(9)[data-aos] {
+    transition-delay: 0.9s;
+}
+
+.timeline-item:nth-child(10)[data-aos] {
+    transition-delay: 1.0s;
+}

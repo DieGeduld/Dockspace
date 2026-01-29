@@ -1,0 +1,115 @@
+/**
+ * FAQ Section Styles
+ */
+
+.module-faq {
+  @apply py-16 md:py-24;
+}
+
+/* FAQ Container */
+.faq-container {
+  @apply space-y-4;
+}
+
+/* FAQ Item */
+.faq-item {
+  @apply border border-gray-200 rounded-lg overflow-hidden;
+  @apply transition-shadow duration-200;
+  
+  &:hover {
+    @apply shadow-sm;
+  }
+  
+  &.is-open {
+    @apply shadow-md;
+    
+    .faq-toggle {
+      @apply bg-gray-50;
+    }
+    
+    .faq-icon {
+      @apply rotate-180;
+    }
+  }
+}
+
+/* FAQ Toggle Button */
+.faq-toggle {
+  @apply w-full px-6 py-4;
+  @apply text-left flex justify-between items-center;
+  @apply hover:bg-gray-50 transition-colors;
+  @apply cursor-pointer;
+  
+  .faq-question {
+    @apply font-semibold pr-4;
+  }
+  
+  .faq-icon {
+    @apply w-5 h-5 text-gray-500 flex-shrink-0;
+    @apply transition-transform duration-200;
+  }
+}
+
+/* FAQ Content */
+.faq-content {
+  @apply px-6 pb-4;
+  @apply text-gray-600;
+  
+  /* Animation for smooth open/close */
+  &.is-animating {
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    overflow: hidden;
+  }
+  
+  &.hidden {
+    @apply hidden;
+  }
+  
+  /* Content prose */
+  .prose {
+    @apply max-w-none text-sm;
+    
+    p {
+      @apply mb-3 last:mb-0;
+    }
+    
+    ul, ol {
+      @apply mb-3 last:mb-0;
+    }
+  }
+}
+
+/* Accessible focus states */
+.faq-toggle:focus-visible {
+  @apply outline-none ring-2 ring-boxx-gray ring-offset-2;
+}
+
+/* Animation variant: Slide */
+.faq-item--slide {
+  .faq-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.2s ease, padding 0.3s ease;
+    padding-top: 0;
+    padding-bottom: 0;
+    
+    &.hidden {
+      display: block;
+    }
+  }
+  
+  &.is-open {
+    .faq-content {
+      max-height: 500px;
+      opacity: 1;
+      padding-top: 0;
+      padding-bottom: 1rem;
+    }
+  }
+}
+
+/* Schema.org structured data indicator (for SEO) */
+.faq-item[itemscope] {
+  /* No visual change, just for markup */
+}

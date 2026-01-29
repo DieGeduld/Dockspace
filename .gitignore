@@ -1,0 +1,39 @@
+# OS components
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Dependencies
+/node_modules
+/vendor
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Build
+/public/*
+!/public/.gitkeep
+
+# Editor Config
+.idea
+.vscode
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+
+# Logs
+npm-debug.log
+yarn-error.log
+composer-error.log
+
+# Potentially generated files
+auth.json
+.phpunit.result.cache

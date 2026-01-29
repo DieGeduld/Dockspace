@@ -1,0 +1,44 @@
+@import "tailwindcss" theme(static);
+@source "../views/";
+@source "../../app/";
+
+@theme {
+    --color-boxx-gray: #333333;
+    --color-boxx-light: #f5f5f5;
+}
+
+/**
+ * Main stylesheet for Sage Theme
+ */
+
+/* External Libraries */
+@import 'hamburgers/dist/hamburgers';
+@import 'aos/dist/aos.css';
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+
+/* Common Styles */
+@import './common/generell.css';
+@import './common/fonts.css';
+@import './common/typography.css';
+
+/* Module Styles */
+@import './partials/hero.css';
+@import './partials/text-image.css';
+@import './partials/banner-quote.css';
+@import './partials/gallery.css';
+@import './partials/map.css';
+@import './partials/stats.css';
+@import './partials/testimonials.css';
+@import './partials/timeline.css';
+@import './partials/faq.css';
+@import './partials/contact-form.css';
+@import './partials/divider.css';
+
+/* Layout */
+@import './header.css';
+@import './footer.css';
+
+/* Utility Pages */
+@import './404.css';

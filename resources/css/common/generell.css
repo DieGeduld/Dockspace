@@ -1,0 +1,99 @@
+/**
+ * General styles and CSS variables
+ */
+
+:root {
+  /* Colors */
+  --color-boxx-gray: #333333;
+  --color-boxx-light: #f5f5f5;
+  --color-primary: #333333;
+  --color-secondary: #f5f5f5;
+  
+  /* Typography */
+  --font-sans: 'Open Sans', system-ui, -apple-system, sans-serif;
+  
+  /* Spacing */
+  --container-max: 1280px;
+  --section-padding-y: 4rem;
+  --section-padding-y-md: 6rem;
+  
+  /* Dynamic Viewport Height */
+  --vh: 1vh;
+}
+
+/* Base HTML */
+html {
+  @apply scroll-smooth;
+}
+
+body {
+  @apply font-sans text-boxx-gray antialiased;
+}
+
+/* Container Override */
+.container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Image defaults */
+img {
+  @apply max-w-full h-auto;
+}
+
+/* Link defaults */
+a {
+  @apply transition-colors duration-200;
+}
+
+/* Focus states for accessibility */
+:focus-visible {
+  @apply outline-none ring-2 ring-boxx-gray ring-offset-2;
+}
+
+/* Selection */
+::selection {
+  @apply bg-boxx-gray text-white;
+}
+
+/* Smooth scrolling for reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Skip Link */
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-boxx-gray focus:shadow-lg focus:rounded;
+}
+
+/* Prose adjustments for content areas */
+.prose {
+  @apply max-w-none;
+  
+  strong {
+    @apply text-boxx-gray font-semibold;
+  }
+  
+  a {
+    @apply text-boxx-gray underline hover:no-underline;
+  }
+}
+
+/* Utility: Full bleed sections */
+.full-bleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}

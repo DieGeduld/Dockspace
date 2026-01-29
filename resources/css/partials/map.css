@@ -1,0 +1,70 @@
+/**
+ * Map/Location Section Styles
+ */
+
+.module-map {
+  @apply py-16 md:py-24;
+  
+  /* Map container */
+  .map-container {
+    @apply aspect-video md:aspect-[4/3] rounded-lg overflow-hidden;
+    
+    iframe {
+      @apply w-full h-full border-0;
+      min-height: 300px;
+    }
+  }
+  
+  /* Grayscale map effect */
+  .map-grayscale {
+    iframe {
+      @apply grayscale transition-all duration-300;
+      
+      &:hover {
+        @apply grayscale-0;
+      }
+    }
+  }
+  
+  /* Info items */
+  .info-item {
+    @apply mb-6 last:mb-0;
+    
+    h3 {
+      @apply font-semibold text-lg mb-2 flex items-center;
+      
+      svg {
+        @apply w-5 h-5 mr-2 text-gray-500;
+      }
+    }
+    
+    p, .prose {
+      @apply text-gray-600;
+    }
+  }
+}
+
+/* Alternative: Side-by-side layout */
+.module-map--split {
+  .grid {
+    @apply items-stretch;
+  }
+  
+  .map-container {
+    @apply h-full min-h-[400px];
+  }
+}
+
+/* Alternative: Full-width map with overlay */
+.module-map--fullwidth {
+  @apply relative;
+  
+  .map-container {
+    @apply aspect-auto h-[50vh] rounded-none;
+  }
+  
+  .info-overlay {
+    @apply absolute bottom-8 left-8 right-8 md:left-auto md:right-8 md:w-96;
+    @apply bg-white p-6 rounded-lg shadow-xl;
+  }
+}

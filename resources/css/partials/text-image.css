@@ -1,0 +1,60 @@
+/**
+ * Text-Image Section Styles
+ */
+
+.module-text-image {
+  @apply py-16 md:py-24;
+  
+  /* Content area */
+  .prose {
+    @apply max-w-none;
+    
+    p {
+      @apply mb-4 last:mb-0;
+    }
+    
+    strong {
+      @apply text-boxx-gray;
+    }
+  }
+  
+  /* Image styling */
+  img {
+    @apply w-full h-full object-cover transition-transform duration-500;
+  }
+  
+  /* Hover effect on image */
+  .image-wrapper {
+    @apply overflow-hidden rounded-lg;
+    
+    &:hover img {
+      @apply scale-105;
+    }
+  }
+}
+
+/* Dark background variant */
+.module-text-image.bg-boxx-gray {
+  .prose {
+    @apply text-white/80;
+    
+    strong {
+      @apply text-white;
+    }
+    
+    a {
+      @apply text-white underline hover:no-underline;
+    }
+  }
+}
+
+/* Animation on scroll */
+.module-text-image[data-aos] {
+  .grid > div:first-child {
+    transition-delay: 0.1s;
+  }
+  
+  .grid > div:last-child {
+    transition-delay: 0.3s;
+  }
+}

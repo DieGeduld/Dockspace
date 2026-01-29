@@ -1,0 +1,111 @@
+/**
+ * Typography styles
+ */
+
+/* Headings */
+h1, .h1 {
+  @apply font-semibold;
+  @apply text-[32px] leading-[40px];
+  @apply md:text-[40px] md:leading-[50px];
+  @apply lg:text-[48px] lg:leading-[58px];
+  @apply xl:text-[55px] xl:leading-[66px];
+  @apply 2xl:text-[64px] 2xl:leading-[76px];
+}
+
+h2, .h2 {
+  @apply font-semibold;
+  @apply text-[24px] leading-[32px];
+  @apply md:text-[28px] md:leading-[36px];
+  @apply lg:text-[32px] lg:leading-[40px];
+  @apply xl:text-[36px] xl:leading-[44px];
+}
+
+h3, .h3 {
+  @apply font-semibold;
+  @apply text-[20px] leading-[28px];
+  @apply md:text-[22px] md:leading-[30px];
+  @apply lg:text-[24px] lg:leading-[32px];
+}
+
+h4, .h4 {
+  @apply font-semibold;
+  @apply text-[18px] leading-[26px];
+  @apply md:text-[20px] md:leading-[28px];
+}
+
+h5, .h5 {
+  @apply font-semibold;
+  @apply text-[16px] leading-[24px];
+  @apply md:text-[18px] md:leading-[26px];
+}
+
+h6, .h6 {
+  @apply font-semibold;
+  @apply text-[14px] leading-[22px];
+  @apply md:text-[16px] md:leading-[24px];
+}
+
+/* Body Text */
+p {
+  @apply text-base leading-relaxed;
+}
+
+.text-lead {
+  @apply font-light;
+  @apply text-[18px] leading-[26px];
+  @apply md:text-[20px] md:leading-[28px];
+  @apply lg:text-[22px] lg:leading-[32px];
+}
+
+.text-small {
+  @apply text-sm leading-relaxed;
+}
+
+/* Lists */
+ul, ol {
+  @apply pl-5;
+}
+
+ul {
+  @apply list-disc;
+}
+
+ol {
+  @apply list-decimal;
+}
+
+li {
+  @apply mb-2;
+}
+
+/* Blockquote */
+blockquote {
+  @apply pl-4 border-l-4 border-boxx-gray italic;
+}
+
+/* Code */
+code {
+  @apply bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+pre {
+  @apply bg-gray-100 p-4 rounded-lg overflow-x-auto;
+  
+  code {
+    @apply bg-transparent p-0;
+  }
+}
+
+/* Horizontal Rule */
+hr {
+  @apply border-gray-200 my-8;
+}
+
+/* Text utilities */
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}

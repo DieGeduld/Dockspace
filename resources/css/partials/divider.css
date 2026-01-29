@@ -1,0 +1,49 @@
+/**
+ * Divider Section Styles
+ */
+
+.module-divider {
+  /* Line style */
+  hr {
+    @apply border-gray-200;
+  }
+  
+  /* Dots style */
+  .divider-dots {
+    @apply flex justify-center space-x-2;
+    
+    span {
+      @apply w-2 h-2 bg-gray-300 rounded-full;
+    }
+  }
+}
+
+/* Size variants */
+.module-divider--small {
+  @apply py-4;
+}
+
+.module-divider--medium {
+  @apply py-8;
+}
+
+.module-divider--large {
+  @apply py-16;
+}
+
+/* Alternative divider styles */
+.divider-gradient {
+  @apply h-px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    theme('colors.gray.300'),
+    transparent
+  );
+}
+
+.divider-wave {
+  @apply h-4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 16'%3E%3Cpath fill='%23e5e7eb' d='M0,8 C360,16 720,0 1080,8 C1260,12 1350,4 1440,8 L1440,16 L0,16 Z'/%3E%3C/svg%3E");
+  background-size: cover;
+}

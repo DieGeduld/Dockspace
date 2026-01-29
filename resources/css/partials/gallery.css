@@ -1,0 +1,90 @@
+/**
+ * Gallery Section Styles
+ */
+
+.module-gallery {
+  @apply py-16 md:py-24 bg-white;
+  
+  /* Masonry Layout */
+  .masonry-grid {
+    column-gap: 1rem;
+    
+    > div {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+    }
+  }
+  
+  /* Gallery images */
+  img {
+    @apply w-full object-cover transition-all duration-300;
+  }
+  
+  a {
+    @apply block overflow-hidden rounded-lg;
+    
+    &:hover img {
+      @apply opacity-90 scale-105;
+    }
+    
+    &:focus-visible {
+      @apply ring-2 ring-boxx-gray ring-offset-2;
+    }
+  }
+}
+
+/* Grid Layout variant */
+.module-gallery--grid {
+  .gallery-grid {
+    @apply grid gap-4;
+    
+    img {
+      @apply aspect-square object-cover;
+    }
+  }
+}
+
+/* Slider variant */
+.module-gallery--slider {
+  .gallery-slider {
+    @apply relative;
+    
+    .swiper-slide {
+      @apply opacity-50 transition-opacity duration-300;
+      
+      &.swiper-slide-active {
+        @apply opacity-100;
+      }
+    }
+    
+    /* Navigation */
+    .swiper-button-prev,
+    .swiper-button-next {
+      @apply text-boxx-gray;
+      
+      &::after {
+        font-size: 1.5rem;
+      }
+    }
+    
+    /* Pagination */
+    .swiper-pagination-bullet {
+      @apply bg-boxx-gray;
+      
+      &.swiper-pagination-bullet-active {
+        @apply bg-boxx-gray;
+      }
+    }
+  }
+}
+
+/* Lightbox styles (for use with libraries like GLightbox) */
+.glightbox-clean .goverlay {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.glightbox-clean .gprev,
+.glightbox-clean .gnext {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}

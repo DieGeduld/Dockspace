@@ -1,0 +1,122 @@
+/**
+ * Testimonials Section Styles
+ */
+
+.module-testimonials {
+    @apply py-16 md:py-24 bg-white;
+}
+
+/* Testimonial Card */
+.testimonial-card {
+    @apply bg-boxx-light rounded-lg p-6 md:p-8;
+    @apply transition-shadow duration-300;
+
+    &:hover {
+        @apply shadow-lg;
+    }
+
+    /* Header with avatar */
+    .testimonial-header {
+        @apply flex items-center mb-4;
+    }
+
+    /* Avatar */
+    .testimonial-avatar {
+        @apply w-14 h-14 rounded-full object-cover flex-shrink-0;
+
+        &--placeholder {
+            @apply bg-gray-300 flex items-center justify-center text-gray-500 text-xs font-semibold;
+        }
+    }
+
+    /* Author info */
+    .testimonial-author {
+        @apply ml-4;
+
+        .author-name {
+            @apply font-semibold text-boxx-gray;
+        }
+
+        .author-position {
+            @apply text-sm text-gray-500;
+        }
+    }
+
+    /* Quote */
+    blockquote {
+        @apply text-gray-600 leading-relaxed;
+        @apply border-none pl-0 not-italic;
+        font-style: normal;
+    }
+
+    /* Star rating */
+    .testimonial-rating {
+        @apply flex mt-4 gap-0.5;
+
+        svg {
+            @apply w-5 h-5;
+        }
+
+        .star-filled {
+            @apply text-yellow-500;
+        }
+
+        .star-empty {
+            @apply text-gray-300;
+        }
+    }
+}
+
+/* Grid Layout */
+.module-testimonials--grid {
+    .testimonials-grid {
+        @apply grid gap-8;
+    }
+}
+
+/* Slider Layout */
+.module-testimonials--slider {
+    .testimonials-slider {
+        @apply relative overflow-hidden;
+
+        .swiper-wrapper {
+            @apply pb-12;
+        }
+
+        .swiper-slide {
+            @apply h-auto;
+
+            .testimonial-card {
+                @apply h-full;
+            }
+        }
+
+        /* Pagination */
+        .swiper-pagination {
+            @apply bottom-0;
+
+            .swiper-pagination-bullet {
+                @apply bg-boxx-gray/30;
+
+                &.swiper-pagination-bullet-active {
+                    @apply bg-boxx-gray;
+                }
+            }
+        }
+    }
+}
+
+/* Animation */
+.testimonial-card[data-aos] {
+    .testimonial-header {
+        transition-delay: 0.1s;
+    }
+
+    blockquote {
+        transition-delay: 0.2s;
+    }
+
+    .testimonial-rating {
+        transition-delay: 0.3s;
+    }
+}

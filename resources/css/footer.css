@@ -1,0 +1,107 @@
+/**
+ * Footer Styles
+ */
+
+.site-footer {
+  @apply bg-boxx-light py-8 mt-8;
+  
+  .footer-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .footer-inner {
+    @apply flex flex-col md:flex-row md:items-center md:justify-between;
+    @apply space-y-4 md:space-y-0;
+  }
+  
+  /* Contact info */
+  .footer-contact {
+    @apply flex flex-col md:flex-row md:items-center;
+    @apply space-y-2 md:space-y-0 md:space-x-8;
+    
+    .contact-label {
+      @apply font-semibold text-sm;
+    }
+    
+    a {
+      @apply text-sm hover:text-gray-600 transition-colors;
+    }
+  }
+  
+  /* Copyright & Social */
+  .footer-meta {
+    @apply flex items-center justify-between md:justify-end space-x-8;
+    
+    .copyright {
+      @apply text-sm text-gray-500;
+    }
+    
+    .social-links {
+      @apply flex items-center space-x-4;
+      
+      a {
+        @apply hover:opacity-70 transition-opacity;
+        
+        svg {
+          @apply w-6 h-6;
+        }
+      }
+    }
+  }
+}
+
+/* Extended footer variant */
+.site-footer--extended {
+  @apply py-12;
+  
+  .footer-top {
+    @apply grid md:grid-cols-4 gap-8 mb-8 pb-8 border-b border-gray-200;
+  }
+  
+  .footer-column {
+    h4 {
+      @apply font-semibold mb-4;
+    }
+    
+    ul {
+      @apply space-y-2;
+      
+      li a {
+        @apply text-sm text-gray-600 hover:text-boxx-gray transition-colors;
+      }
+    }
+  }
+  
+  .footer-newsletter {
+    form {
+      @apply flex gap-2;
+      
+      input {
+        @apply flex-1 px-4 py-2 border border-gray-300 rounded-lg;
+        @apply focus:ring-2 focus:ring-gray-400 focus:border-transparent outline-none;
+      }
+      
+      button {
+        @apply px-4 py-2 bg-boxx-gray text-white rounded-lg;
+        @apply hover:bg-gray-700 transition-colors;
+      }
+    }
+  }
+}
+
+/* Dark footer variant */
+.site-footer--dark {
+  @apply bg-boxx-gray text-white;
+  
+  .footer-contact a {
+    @apply hover:text-white/70;
+  }
+  
+  .copyright {
+    @apply text-white/50;
+  }
+  
+  .social-links a {
+    @apply text-white;
+  }
+}

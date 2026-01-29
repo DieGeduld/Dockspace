@@ -1,0 +1,62 @@
+/**
+ * 404 Page Styles
+ */
+
+.error-404 {
+  @apply min-h-[60vh] flex items-center justify-center;
+  @apply py-16 md:py-24;
+  
+  .error-container {
+    @apply text-center px-4;
+  }
+  
+  .error-code {
+    @apply text-8xl md:text-9xl font-bold text-gray-200;
+    @apply leading-none mb-4;
+  }
+  
+  .error-title {
+    @apply text-2xl md:text-3xl font-semibold mb-4;
+  }
+  
+  .error-description {
+    @apply text-gray-600 mb-8 max-w-md mx-auto;
+  }
+  
+  .error-actions {
+    @apply flex flex-col sm:flex-row gap-4 justify-center;
+    
+    a {
+      @apply inline-flex items-center justify-center;
+      @apply px-6 py-3 rounded-lg font-semibold;
+      @apply transition-colors;
+      
+      &.btn-primary {
+        @apply bg-boxx-gray text-white hover:bg-gray-700;
+      }
+      
+      &.btn-secondary {
+        @apply border border-gray-300 text-boxx-gray hover:bg-gray-50;
+      }
+    }
+  }
+  
+  /* Search form on 404 */
+  .error-search {
+    @apply mt-8;
+    
+    form {
+      @apply flex max-w-md mx-auto;
+      
+      input {
+        @apply flex-1 px-4 py-3 border border-gray-300 rounded-l-lg;
+        @apply focus:ring-2 focus:ring-gray-400 focus:border-transparent outline-none;
+      }
+      
+      button {
+        @apply px-6 py-3 bg-boxx-gray text-white rounded-r-lg;
+        @apply hover:bg-gray-700 transition-colors;
+      }
+    }
+  }
+}

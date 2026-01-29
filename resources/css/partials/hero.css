@@ -1,0 +1,75 @@
+/**
+ * Hero Section Styles
+ */
+
+.module-hero {
+    @apply w-full relative overflow-hidden;
+
+    /* Dynamic viewport height support */
+    &.h-screen {
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    /* Hero Text Styling */
+    .hero-text {
+        font-size: clamp(3rem, 12vw, 10rem);
+        font-weight: 700;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        line-height: 0.9;
+
+        span {
+            @apply block;
+        }
+    }
+
+    /* Video Background */
+    video {
+        @apply absolute inset-0 w-full h-full object-cover;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+        @apply absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce;
+
+        svg {
+            @apply w-8 h-8 text-white;
+        }
+    }
+}
+
+/* Hero variations */
+.module-hero--centered {
+    .hero-overlay {
+        @apply items-center justify-center text-center;
+    }
+}
+
+.module-hero--left {
+    .hero-overlay {
+        @apply items-center justify-start;
+    }
+
+    .hero-text {
+        @apply text-left pl-8 md:pl-16;
+    }
+}
+
+.module-hero--right {
+    .hero-overlay {
+        @apply items-center justify-end;
+    }
+
+    .hero-text {
+        @apply text-right pr-8 md:pr-16;
+    }
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+    .module-hero {
+        .hero-text {
+            font-size: clamp(4rem, 15vw, 12rem);
+        }
+    }
+}

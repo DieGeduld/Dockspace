@@ -1,0 +1,111 @@
+/**
+ * Stats/Counter Section Styles
+ */
+
+.module-stats {
+    @apply py-16 md:py-24;
+
+    /* Stat item */
+    .stat-item {
+        @apply text-center;
+
+        /* Number/Value */
+        .stat-value {
+            @apply text-4xl md:text-5xl font-bold mb-2;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Label */
+        .stat-label {
+            @apply text-sm md:text-base opacity-70;
+        }
+    }
+}
+
+/* Dark background */
+.module-stats--dark {
+    @apply bg-boxx-gray text-white;
+
+    .stat-label {
+        @apply text-white/70;
+    }
+}
+
+/* Light background */
+.module-stats--light {
+    @apply bg-boxx-light text-boxx-gray;
+
+    .stat-label {
+        @apply text-gray-600;
+    }
+}
+
+/* Counter Animation */
+.stat-value[data-counter] {
+    transition: transform 0.3s ease;
+}
+
+/* Animation keyframes for counting effect */
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.module-stats[data-aos="fade-up"] {
+    .stat-item {
+        animation: countUp 0.6s ease forwards;
+        opacity: 0;
+
+        &:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        &:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        &:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        &:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        &:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        &:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+    }
+}
+
+/* Responsive grid adjustments */
+@media (min-width: 768px) {
+    .module-stats {
+        .stat-item {
+            .stat-value {
+                @apply text-5xl;
+            }
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .module-stats {
+        .stat-item {
+            .stat-value {
+                @apply text-6xl;
+            }
+        }
+    }
+}
