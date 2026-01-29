@@ -175,7 +175,7 @@ add_action('wp_head', function () {
         $weights_list = str_replace([',', ' '], ';', $google_weights); // Ensure semicolons
         $weights_list = trim($weights_list, ';'); // Cleanup
         
-        $font_url = "https://fonts.googleapis.com/css2?family={$url_name}:wght@{$weights_list}&display=swap";
+        $font_url = "https://fonts.googleapis.com/css2?family={$url_name}:wght@{$weights_list}&display=block";
         
         // Output Link
         echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
