@@ -1,0 +1,2053 @@
+# Copyright (C) 2026 Roots
+# This file is distributed under the MIT License.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sage Starter Theme 11.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/dockspace\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-01-29T16:40:16+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: dockspace\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Sage Starter Theme"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://roots.io/sage/"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Sage is a WordPress starter theme."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Roots"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://roots.io/"
+msgstr ""
+
+#: app/acf-fields.php:19
+msgid "Page Modules"
+msgstr ""
+
+#: app/acf-fields.php:23
+msgid "Modules"
+msgstr ""
+
+#: app/acf-fields.php:26
+msgid "Add modules and arrange them as you like."
+msgstr ""
+
+#: app/acf-fields.php:36
+msgid "Hero Section"
+msgstr ""
+
+#: app/acf-fields.php:41
+#: app/acf-fields.php:144
+#: app/acf-fields.php:155
+#: app/acf-fields.php:230
+#: app/acf-fields.php:293
+#: app/acf-fields.php:362
+#: app/acf-fields.php:409
+#: app/acf-fields.php:447
+#: app/acf-fields.php:519
+#: app/acf-fields.php:612
+#: app/acf-fields.php:679
+#: app/acf-fields.php:739
+msgid "Content"
+msgstr ""
+
+#: app/acf-fields.php:46
+msgid "Media Type"
+msgstr ""
+
+#: app/acf-fields.php:50
+#: app/acf-fields.php:169
+#: app/acf-fields.php:650
+msgid "Image"
+msgstr ""
+
+#: app/acf-fields.php:51
+msgid "Video"
+msgstr ""
+
+#: app/acf-fields.php:57
+#: app/acf-fields.php:248
+msgid "Background Image"
+msgstr ""
+
+#: app/acf-fields.php:74
+msgid "Background Video"
+msgstr ""
+
+#: app/acf-fields.php:91
+msgid "Overlay Text"
+msgstr ""
+
+#: app/acf-fields.php:94
+msgid "Each line is displayed separately"
+msgstr ""
+
+#: app/acf-fields.php:99
+#: app/acf-fields.php:177
+#: app/acf-fields.php:255
+#: app/acf-fields.php:313
+#: app/acf-fields.php:419
+#: app/acf-fields.php:482
+#: app/acf-fields.php:576
+#: app/acf-fields.php:714
+#: app/acf-fields.php:764
+msgid "Settings"
+msgstr ""
+
+#: app/acf-fields.php:104
+#: app/acf-fields.php:260
+msgid "Height"
+msgstr ""
+
+#: app/acf-fields.php:108
+msgid "Small (50vh)"
+msgstr ""
+
+#: app/acf-fields.php:109
+msgid "Medium (70vh)"
+msgstr ""
+
+#: app/acf-fields.php:110
+msgid "Large (100vh)"
+msgstr ""
+
+#: app/acf-fields.php:116
+#: app/acf-fields.php:272
+msgid "Overlay Opacity"
+msgstr ""
+
+#: app/acf-fields.php:125
+msgid "Text Color"
+msgstr ""
+
+#: app/acf-fields.php:139
+msgid "Text with Image"
+msgstr ""
+
+#: app/acf-fields.php:149
+#: app/acf-fields.php:298
+#: app/acf-fields.php:367
+#: app/acf-fields.php:452
+#: app/acf-fields.php:524
+#: app/acf-fields.php:617
+#: app/acf-fields.php:684
+#: app/acf-fields.php:744
+msgid "Headline"
+msgstr ""
+
+#: app/acf-fields.php:163
+msgid "Button"
+msgstr ""
+
+#: app/acf-fields.php:182
+#: app/acf-fields.php:318
+#: app/acf-fields.php:581
+msgid "Layout"
+msgstr ""
+
+#: app/acf-fields.php:186
+msgid "Text left / Image right"
+msgstr ""
+
+#: app/acf-fields.php:187
+msgid "Text right / Image left"
+msgstr ""
+
+#: app/acf-fields.php:193
+msgid "Background Color"
+msgstr ""
+
+#: app/acf-fields.php:197
+msgid "White"
+msgstr ""
+
+#: app/acf-fields.php:198
+msgid "Light Gray"
+msgstr ""
+
+#: app/acf-fields.php:199
+#: app/acf-fields.php:491
+msgid "Dark"
+msgstr ""
+
+#: app/acf-fields.php:205
+msgid "Image Format"
+msgstr ""
+
+#: app/acf-fields.php:209
+msgid "4:3 (Default)"
+msgstr ""
+
+#: app/acf-fields.php:211
+msgid "1:1 (Square)"
+msgstr ""
+
+#: app/acf-fields.php:212
+msgid "Original"
+msgstr ""
+
+#: app/acf-fields.php:225
+msgid "Banner / Quote"
+msgstr ""
+
+#: app/acf-fields.php:235
+msgid "Quote / Text"
+msgstr ""
+
+#: app/acf-fields.php:242
+msgid "Subline"
+msgstr ""
+
+#: app/acf-fields.php:264
+msgid "Small (40vh)"
+msgstr ""
+
+#: app/acf-fields.php:265
+msgid "Medium (50vh)"
+msgstr ""
+
+#: app/acf-fields.php:266
+msgid "Large (70vh)"
+msgstr ""
+
+#: app/acf-fields.php:288
+msgid "Image Gallery"
+msgstr ""
+
+#: app/acf-fields.php:304
+msgid "Images"
+msgstr ""
+
+#: app/acf-fields.php:323
+msgid "Uniform Grid"
+msgstr ""
+
+#: app/acf-fields.php:324
+#: app/acf-fields.php:586
+msgid "Slider"
+msgstr ""
+
+#: app/acf-fields.php:330
+msgid "Columns (Desktop)"
+msgstr ""
+
+#: app/acf-fields.php:334
+msgid "2 Columns"
+msgstr ""
+
+#: app/acf-fields.php:335
+msgid "3 Columns"
+msgstr ""
+
+#: app/acf-fields.php:336
+msgid "4 Columns"
+msgstr ""
+
+#: app/acf-fields.php:342
+msgid "Activate Lightbox"
+msgstr ""
+
+#: app/acf-fields.php:357
+msgid "Map & Directions"
+msgstr ""
+
+#: app/acf-fields.php:373
+msgid "Google Maps Embed Code"
+msgstr ""
+
+#: app/acf-fields.php:376
+msgid "Paste the iframe code from Google Maps here"
+msgstr ""
+
+#: app/acf-fields.php:381
+msgid "Info Areas"
+msgstr ""
+
+#: app/acf-fields.php:385
+msgid "Add Info"
+msgstr ""
+
+#: app/acf-fields.php:389
+msgid "Icon"
+msgstr ""
+
+#: app/acf-fields.php:393
+msgid "Location"
+msgstr ""
+
+#: app/acf-fields.php:394
+msgid "Car"
+msgstr ""
+
+#: app/acf-fields.php:395
+msgid "Public Transport"
+msgstr ""
+
+#: app/acf-fields.php:396
+msgid "Bicycle"
+msgstr ""
+
+#: app/acf-fields.php:397
+msgid "Phone"
+msgstr ""
+
+#: app/acf-fields.php:398
+msgid "E-Mail"
+msgstr ""
+
+#: app/acf-fields.php:403
+#: app/acf-fields.php:637
+msgid "Title"
+msgstr ""
+
+#: app/acf-fields.php:424
+msgid "Map Style"
+msgstr ""
+
+#: app/acf-fields.php:428
+msgid "Standard"
+msgstr ""
+
+#: app/acf-fields.php:429
+msgid "Grayscale"
+msgstr ""
+
+#: app/acf-fields.php:442
+msgid "Facts & Figures"
+msgstr ""
+
+#: app/acf-fields.php:458
+msgid "Stats"
+msgstr ""
+
+#: app/acf-fields.php:462
+msgid "Add Statistic"
+msgstr ""
+
+#: app/acf-fields.php:467
+msgid "Value"
+msgstr ""
+
+#: app/acf-fields.php:474
+msgid "Label"
+msgstr ""
+
+#: app/acf-fields.php:487
+msgid "Background"
+msgstr ""
+
+#: app/acf-fields.php:492
+msgid "Light"
+msgstr ""
+
+#: app/acf-fields.php:493
+msgid "Primary Color"
+msgstr ""
+
+#: app/acf-fields.php:499
+msgid "Counter Animation"
+msgstr ""
+
+#: app/acf-fields.php:514
+#: app/acf-fields.php:530
+msgid "Testimonials"
+msgstr ""
+
+#: app/acf-fields.php:534
+msgid "Add Testimonial"
+msgstr ""
+
+#: app/acf-fields.php:538
+msgid "Photo"
+msgstr ""
+
+#: app/acf-fields.php:552
+msgid "Position / Company"
+msgstr ""
+
+#: app/acf-fields.php:558
+msgid "Quote"
+msgstr ""
+
+#: app/acf-fields.php:565
+msgid "Rating (Stars)"
+msgstr ""
+
+#: app/acf-fields.php:585
+msgid "Grid"
+msgstr ""
+
+#: app/acf-fields.php:592
+msgid "Show Stars"
+msgstr ""
+
+#: app/acf-fields.php:607
+msgid "Timeline / History"
+msgstr ""
+
+#: app/acf-fields.php:623
+msgid "Timeline Entries"
+msgstr ""
+
+#: app/acf-fields.php:627
+msgid "Add Entry"
+msgstr ""
+
+#: app/acf-fields.php:631
+msgid "Year / Date"
+msgstr ""
+
+#: app/acf-fields.php:643
+msgid "Description"
+msgstr ""
+
+#: app/acf-fields.php:658
+msgid "Highlight"
+msgstr ""
+
+#: app/acf-fields.php:674
+msgid "FAQ / Frequently Asked Questions"
+msgstr ""
+
+#: app/acf-fields.php:690
+msgid "Questions & Answers"
+msgstr ""
+
+#: app/acf-fields.php:694
+msgid "Add Question"
+msgstr ""
+
+#: app/acf-fields.php:698
+msgid "Question"
+msgstr ""
+
+#: app/acf-fields.php:704
+msgid "Answer"
+msgstr ""
+
+#: app/acf-fields.php:719
+msgid "Allow multiple open"
+msgstr ""
+
+#: app/acf-fields.php:734
+msgid "Contact Form"
+msgstr ""
+
+#: app/acf-fields.php:750
+msgid "Intro Text"
+msgstr ""
+
+#: app/acf-fields.php:757
+msgid "Form Shortcode"
+msgstr ""
+
+#: app/acf-fields.php:769
+msgid "Width"
+msgstr ""
+
+#: app/acf-fields.php:773
+msgid "Narrow (max-w-3xl)"
+msgstr ""
+
+#: app/acf-fields.php:774
+msgid "Normal (max-w-5xl)"
+msgstr ""
+
+#: app/acf-fields.php:775
+msgid "Wide (max-w-7xl)"
+msgstr ""
+
+#: app/acf-fields.php:781
+msgid "Subject Options (if no shortcode)"
+msgstr ""
+
+#: app/acf-fields.php:784
+msgid "One option per line"
+msgstr ""
+
+#: app/acf-fields.php:789
+msgid "E-Mail Recipient"
+msgstr ""
+
+#: app/acf-fields.php:802
+msgid "Divider"
+msgstr ""
+
+#: app/acf-fields.php:807
+msgid "Spacing (Margin Top/Bottom)"
+msgstr ""
+
+#: app/acf-fields.php:811
+msgid "Small"
+msgstr ""
+
+#: app/acf-fields.php:812
+msgid "Medium"
+msgstr ""
+
+#: app/acf-fields.php:813
+msgid "Large"
+msgstr ""
+
+#: app/acf-fields.php:814
+msgid "None"
+msgstr ""
+
+#: app/acf-fields.php:820
+msgid "Show Line"
+msgstr ""
+
+#: app/acf-fields.php:830
+msgid "Add Module"
+msgstr ""
+
+#: app/acf-fields.php:854
+msgid "Global Settings"
+msgstr ""
+
+#: app/acf-fields.php:859
+msgid "Identity & Header"
+msgstr ""
+
+#: app/acf-fields.php:864
+msgid "Logo Type"
+msgstr ""
+
+#: app/acf-fields.php:868
+msgid "Text"
+msgstr ""
+
+#: app/acf-fields.php:869
+msgid "Image / Logo"
+msgstr ""
+
+#: app/acf-fields.php:875
+msgid "Company Name (Text Logo)"
+msgstr ""
+
+#: app/acf-fields.php:891
+msgid "Logo Image"
+msgstr ""
+
+#: app/acf-fields.php:908
+msgid "Logo Height (px)"
+msgstr ""
+
+#: app/acf-fields.php:929
+msgid "Colors"
+msgstr ""
+
+#: app/acf-fields.php:934
+msgid "Primary Color (Text / Dark)"
+msgstr ""
+
+#: app/acf-fields.php:941
+msgid "Secondary Color (Background / Light)"
+msgstr ""
+
+#: app/acf-fields.php:950
+msgid "Typography"
+msgstr ""
+
+#: app/acf-fields.php:955
+msgid "Font Source"
+msgstr ""
+
+#: app/acf-fields.php:959
+msgid "Google Font"
+msgstr ""
+
+#: app/acf-fields.php:960
+msgid "Custom / Manual"
+msgstr ""
+
+#: app/acf-fields.php:968
+msgid "Google Font Name"
+msgstr ""
+
+#: app/acf-fields.php:971
+msgid "Exact name of the font on Google Fonts (e.g. \"Open Sans\" or \"Roboto\")."
+msgstr ""
+
+#: app/acf-fields.php:985
+msgid "Font Weights"
+msgstr ""
+
+#: app/acf-fields.php:988
+msgid "Desired weights separated by semicolons (e.g. 400;600;700). <br>Standard for Regular is 400, Bold is 700."
+msgstr ""
+
+#: app/acf-fields.php:1004
+msgid "CSS Font-Family Name"
+msgstr ""
+
+#: app/acf-fields.php:1007
+msgid "The CSS value for font-family (e.g. \"My Custom Font\", sans-serif)."
+msgstr ""
+
+#: app/acf-fields.php:1020
+msgid "Use Custom Embed Code"
+msgstr ""
+
+#: app/acf-fields.php:1023
+msgid "If needed: <link> tag or @font-face CSS."
+msgstr ""
+
+#: app/acf-fields.php:1039
+#: app/setup.php:220
+msgid "Footer"
+msgstr ""
+
+#: app/acf-fields.php:1044
+msgid "Copyright Text"
+msgstr ""
+
+#: app/acf-fields.php:1047
+msgid "Use {year} for current year"
+msgstr ""
+
+#: app/acf-fields.php:1052
+msgid "Social Media Links"
+msgstr ""
+
+#: app/acf-fields.php:1055
+msgid "Add Network"
+msgstr ""
+
+#: app/acf-fields.php:1059
+msgid "Network"
+msgstr ""
+
+#: app/filters.php:15
+msgid "Continued"
+msgstr ""
+
+#: app/setup.php:89
+msgid "Header Menu"
+msgstr ""
+
+#: app/setup.php:90
+msgid "Footer Menu"
+msgstr ""
+
+#: app/setup.php:215
+msgid "Primary"
+msgstr ""
+
+#: app/setup.php:234
+#: app/setup.php:235
+msgid "Theme Settings"
+msgstr ""
+
+#. translators: %1$s is replaced with the number of comments and %2$s with the post title
+#: app/View/Composers/Comments.php:25
+#, php-format
+msgctxt "comments title"
+msgid "%1$s response to &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s responses to &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/View/Composers/Comments.php:26
+msgctxt "comments title"
+msgid "One"
+msgstr ""
+
+#: app/View/Composers/Comments.php:57
+msgid "&larr; Older comments"
+msgstr ""
+
+#: app/View/Composers/Comments.php:71
+msgid "Newer comments &rarr;"
+msgstr ""
+
+#: app/View/Composers/Post.php:34
+msgid "Latest Posts"
+msgstr ""
+
+#. translators: %s is replaced with the search query
+#: app/View/Composers/Post.php:44
+#, php-format
+msgid "Search Results for %s"
+msgstr ""
+
+#: app/View/Composers/Post.php:50
+msgid "Not Found"
+msgstr ""
+
+#: app/View/Composers/Post.php:63
+msgid "Pages:"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Custom Template"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Flexible Content"
+msgstr ""
+
+#: resources/views/404.blade.php:8
+msgid "Sorry, but the page you are trying to view does not exist."
+msgstr ""
+
+#: resources/views/forms/search.blade.php:4
+msgctxt "label"
+msgid "Search for:"
+msgstr ""
+
+#: resources/views/forms/search.blade.php:10
+msgctxt "placeholder"
+msgid "Search &hellip;"
+msgstr ""
+
+#: resources/views/forms/search.blade.php:16
+msgctxt "submit button"
+msgid "Search"
+msgstr ""
+
+#: resources/views/index.blade.php:8
+#: resources/views/search.blade.php:8
+msgid "Sorry, no results were found."
+msgstr ""
+
+#: resources/views/layouts/app.blade.php:19
+msgid "Skip to content"
+msgstr ""
+
+#: resources/views/partials/comments.blade.php:37
+msgid "Comments are closed."
+msgstr ""
+
+#: resources/views/partials/entry-meta.blade.php:7
+msgid "By"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Red (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Orange (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Orange (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Orange (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Orange (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Orange (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Orange (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Orange (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Orange (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Orange (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Orange (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Orange (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Amber (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Yellow (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Yellow (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Yellow (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Yellow (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Yellow (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Yellow (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Yellow (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Yellow (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Yellow (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Yellow (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Yellow (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Lime (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Lime (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Lime (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Lime (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Lime (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Lime (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Lime (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Lime (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Lime (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Lime (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Lime (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Green (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Emerald (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Emerald (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Emerald (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Emerald (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Emerald (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Emerald (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Emerald (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Emerald (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Emerald (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Emerald (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Emerald (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Teal (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Teal (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Teal (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Teal (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Teal (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Teal (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Teal (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Teal (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Teal (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Teal (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Teal (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Cyan (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Cyan (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Cyan (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Cyan (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Cyan (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Cyan (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Cyan (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Cyan (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Cyan (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Cyan (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Cyan (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Sky (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Sky (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Sky (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Sky (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Sky (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Sky (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Sky (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Sky (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Sky (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Sky (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Sky (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Blue (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Blue (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Blue (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Blue (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Blue (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Blue (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Blue (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Blue (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Blue (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Blue (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Blue (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Indigo (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Indigo (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Indigo (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Indigo (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Indigo (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Indigo (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Indigo (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Indigo (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Indigo (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Indigo (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Indigo (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Violet (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Violet (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Violet (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Violet (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Violet (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Violet (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Violet (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Violet (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Violet (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Violet (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Violet (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Purple (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Purple (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Purple (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Purple (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Purple (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Purple (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Purple (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Purple (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Purple (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Purple (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Purple (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Fuchsia (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Fuchsia (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Fuchsia (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Fuchsia (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Fuchsia (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Fuchsia (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Fuchsia (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Fuchsia (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Fuchsia (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Fuchsia (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Fuchsia (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Pink (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Pink (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Pink (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Pink (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Pink (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Pink (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Pink (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Pink (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Pink (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Pink (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Pink (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Rose (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Rose (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Rose (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Rose (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Rose (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Rose (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Rose (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Rose (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Rose (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Rose (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Rose (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Slate (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Slate (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Slate (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Slate (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Slate (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Slate (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Slate (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Slate (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Slate (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Slate (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Slate (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Gray (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Gray (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Gray (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Gray (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Gray (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Gray (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Gray (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Gray (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Gray (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Gray (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Gray (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Zinc (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Neutral (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Neutral (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Neutral (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Neutral (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Neutral (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Neutral (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Neutral (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Neutral (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Neutral (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Neutral (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Neutral (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Stone (50)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Stone (100)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Stone (200)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Stone (300)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Stone (400)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Stone (500)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Stone (600)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Stone (700)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Stone (800)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Stone (900)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Stone (950)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Black"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "White"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Boxx (Gray)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Color name"
+msgid "Boxx (Light)"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font family name"
+msgid "sans"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font family name"
+msgid "serif"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font family name"
+msgid "mono"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "xs"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "sm"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "base"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "lg"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "xl"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "2xl"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "3xl"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "4xl"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "5xl"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "6xl"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "7xl"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "8xl"
+msgstr ""
+
+#: public/build/assets/theme.json
+msgctxt "Font size name"
+msgid "9xl"
+msgstr ""
