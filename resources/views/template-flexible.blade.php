@@ -54,6 +54,34 @@
           @case('divider')
             @include('partials.modules.divider')
             @break
+
+          @case('features_grid')
+            @include('partials.modules.features-grid')
+            @break
+
+          @case('blog_feed')
+            @include('partials.modules.blog-feed')
+            @break
+
+          @case('logo_grid')
+            @include('partials.modules.logo-grid')
+            @break
+
+          @case('pricing')
+            @include('partials.modules.pricing')
+            @break
+
+          @case('team')
+            @include('partials.modules.team')
+            @break
+
+          @case('video_popup')
+            @include('partials.modules.video-popup')
+            @break
+
+          @case('cta_strip')
+            @include('partials.modules.cta-strip')
+            @break
             
         @endswitch
         

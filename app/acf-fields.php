@@ -826,6 +826,357 @@ add_action('acf/init', function() {
                         ],
                     ],
                     
+                    // ===========================================
+                    // FEATURES GRID MODULE
+                    // ===========================================
+                    'layout_features_grid' => [
+                        'key' => 'layout_features_grid',
+                        'name' => 'features_grid',
+                        'label' => __('Features / Services Grid', 'dockspace'),
+                        'display' => 'block',
+                        'sub_fields' => [
+                            [
+                                'key' => 'field_feat_headline',
+                                'label' => __('Section Headline', 'dockspace'),
+                                'name' => 'headline',
+                                'type' => 'text',
+                            ],
+                            [
+                                'key' => 'field_feat_intro',
+                                'label' => __('Section Intro', 'dockspace'),
+                                'name' => 'intro',
+                                'type' => 'textarea',
+                                'rows' => 2,
+                            ],
+                            [
+                                'key' => 'field_feat_items',
+                                'label' => __('Features', 'dockspace'),
+                                'name' => 'items',
+                                'type' => 'repeater',
+                                'button_label' => __('Add Feature', 'dockspace'),
+                                'layout' => 'block',
+                                'sub_fields' => [
+                                    [
+                                        'key' => 'field_feat_item_icon',
+                                        'label' => __('Icon', 'dockspace'),
+                                        'name' => 'icon',
+                                        'type' => 'text',
+                                        'instructions' => __('SVG Code or Icon Class', 'dockspace'),
+                                    ],
+                                    [
+                                        'key' => 'field_feat_item_title',
+                                        'label' => __('Title', 'dockspace'),
+                                        'name' => 'title',
+                                        'type' => 'text',
+                                    ],
+                                    [
+                                        'key' => 'field_feat_item_text',
+                                        'label' => __('Description', 'dockspace'),
+                                        'name' => 'text',
+                                        'type' => 'textarea',
+                                        'rows' => 3,
+                                    ],
+                                    [
+                                        'key' => 'field_feat_item_link',
+                                        'label' => __('Link (Optional)', 'dockspace'),
+                                        'name' => 'link',
+                                        'type' => 'url',
+                                    ],
+                                ],
+                            ],
+                            [
+                                'key' => 'field_feat_columns',
+                                'label' => __('Columns', 'dockspace'),
+                                'name' => 'columns',
+                                'type' => 'select',
+                                'choices' => [
+                                    '2' => '2 Columns',
+                                    '3' => '3 Columns',
+                                    '4' => '4 Columns',
+                                ],
+                                'default_value' => '3',
+                            ],
+                        ],
+                    ],
+
+                    // ===========================================
+                    // LATEST NEWS / BLOG MODULE
+                    // ===========================================
+                    'layout_blog_feed' => [
+                        'key' => 'layout_blog_feed',
+                        'name' => 'blog_feed',
+                        'label' => __('Latest News / Blog', 'dockspace'),
+                        'display' => 'block',
+                        'sub_fields' => [
+                            [
+                                'key' => 'field_blog_headline',
+                                'label' => __('Headline', 'dockspace'),
+                                'name' => 'headline',
+                                'type' => 'text',
+                            ],
+                            [
+                                'key' => 'field_blog_category',
+                                'label' => __('Category', 'dockspace'),
+                                'name' => 'category',
+                                'type' => 'taxonomy',
+                                'taxonomy' => 'category',
+                                'field_type' => 'select',
+                                'allow_null' => 1,
+                                'add_term' => 0,
+                            ],
+                            [
+                                'key' => 'field_blog_count',
+                                'label' => __('Number of Posts', 'dockspace'),
+                                'name' => 'count',
+                                'type' => 'number',
+                                'default_value' => 3,
+                            ],
+                            [
+                                'key' => 'field_blog_layout',
+                                'label' => __('Layout Style', 'dockspace'),
+                                'name' => 'layout',
+                                'type' => 'select',
+                                'choices' => [
+                                    'grid' => __('Grid', 'dockspace'),
+                                    'carousel' => __('Carousel / Slider', 'dockspace'),
+                                ],
+                                'default_value' => 'grid',
+                            ],
+                        ],
+                    ],
+
+                    // ===========================================
+                    // PARTNER LOGOS MODULE
+                    // ===========================================
+                    'layout_logo_grid' => [
+                        'key' => 'layout_logo_grid',
+                        'name' => 'logo_grid',
+                        'label' => __('Partner / Client Logos', 'dockspace'),
+                        'display' => 'block',
+                        'sub_fields' => [
+                            [
+                                'key' => 'field_logo_headline',
+                                'label' => __('Headline (Optional)', 'dockspace'),
+                                'name' => 'headline',
+                                'type' => 'text',
+                            ],
+                            [
+                                'key' => 'field_logo_gallery',
+                                'label' => __('Logos', 'dockspace'),
+                                'name' => 'logos',
+                                'type' => 'gallery',
+                                'preview_size' => 'medium',
+                            ],
+                            [
+                                'key' => 'field_logo_grayscale',
+                                'label' => __('Grayscale Effect', 'dockspace'),
+                                'instructions' => __('Logos are black & white until hovered.', 'dockspace'),
+                                'name' => 'grayscale',
+                                'type' => 'true_false',
+                                'default_value' => 1,
+                                'ui' => 1,
+                            ],
+                        ],
+                    ],
+
+                    // ===========================================
+                    // PRICING TABLE MODULE
+                    // ===========================================
+                    'layout_pricing' => [
+                        'key' => 'layout_pricing',
+                        'name' => 'pricing',
+                        'label' => __('Pricing Tables', 'dockspace'),
+                        'display' => 'block',
+                        'sub_fields' => [
+                            [
+                                'key' => 'field_price_headline',
+                                'label' => __('Headline', 'dockspace'),
+                                'name' => 'headline',
+                                'type' => 'text',
+                            ],
+                            [
+                                'key' => 'field_price_packages',
+                                'label' => __('Packages', 'dockspace'),
+                                'name' => 'packages',
+                                'type' => 'repeater',
+                                'button_label' => __('Add Package', 'dockspace'),
+                                'layout' => 'block',
+                                'sub_fields' => [
+                                    [
+                                        'key' => 'field_pkg_highlight',
+                                        'label' => __('Is Best Value?', 'dockspace'),
+                                        'name' => 'highlight',
+                                        'type' => 'true_false',
+                                        'ui' => 1,
+                                    ],
+                                    [
+                                        'key' => 'field_pkg_title',
+                                        'label' => __('Package Name', 'dockspace'),
+                                        'name' => 'title',
+                                        'type' => 'text',
+                                    ],
+                                    [
+                                        'key' => 'field_pkg_price',
+                                        'label' => __('Price', 'dockspace'),
+                                        'name' => 'price',
+                                        'type' => 'text',
+                                        'instructions' => __('e.g. "99€ / month"', 'dockspace'),
+                                    ],
+                                    [
+                                        'key' => 'field_pkg_features',
+                                        'label' => __('Features List', 'dockspace'),
+                                        'name' => 'features',
+                                        'type' => 'textarea',
+                                        'instructions' => __('One feature per line', 'dockspace'),
+                                        'rows' => 6,
+                                    ],
+                                    [
+                                        'key' => 'field_pkg_cta',
+                                        'label' => __('Button Label', 'dockspace'),
+                                        'name' => 'cta_label',
+                                        'type' => 'text',
+                                        'default_value' => 'Choose Plan',
+                                    ],
+                                    [
+                                        'key' => 'field_pkg_link',
+                                        'label' => __('Button Link', 'dockspace'),
+                                        'name' => 'cta_link',
+                                        'type' => 'url',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+
+                    // ===========================================
+                    // TEAM MEMBERS MODULE
+                    // ===========================================
+                    'layout_team' => [
+                        'key' => 'layout_team',
+                        'name' => 'team',
+                        'label' => __('Team Members', 'dockspace'),
+                        'display' => 'block',
+                        'sub_fields' => [
+                             [
+                                'key' => 'field_team_headline',
+                                'label' => __('Headline', 'dockspace'),
+                                'name' => 'headline',
+                                'type' => 'text',
+                            ],
+                            [
+                                'key' => 'field_team_members',
+                                'label' => __('Members', 'dockspace'),
+                                'name' => 'members',
+                                'type' => 'repeater',
+                                'button_label' => __('Add Member', 'dockspace'),
+                                'layout' => 'block',
+                                'sub_fields' => [
+                                    [
+                                        'key' => 'field_mem_image',
+                                        'label' => __('Photo', 'dockspace'),
+                                        'name' => 'image',
+                                        'type' => 'image',
+                                        'return_format' => 'array',
+                                        'preview_size' => 'thumbnail',
+                                    ],
+                                    [
+                                        'key' => 'field_mem_name',
+                                        'label' => __('Name', 'dockspace'),
+                                        'name' => 'name',
+                                        'type' => 'text',
+                                    ],
+                                    [
+                                        'key' => 'field_mem_role',
+                                        'label' => __('Position / Role', 'dockspace'),
+                                        'name' => 'role',
+                                        'type' => 'text',
+                                    ],
+                                    [
+                                        'key' => 'field_mem_email',
+                                        'label' => __('Email (Optional)', 'dockspace'),
+                                        'name' => 'email',
+                                        'type' => 'email',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+
+                    // ===========================================
+                    // VIDEO POPUP MODULE
+                    // ===========================================
+                    'layout_video_popup' => [
+                        'key' => 'layout_video_popup',
+                        'name' => 'video_popup',
+                        'label' => __('Video Popup / Modal', 'dockspace'),
+                        'display' => 'block',
+                        'sub_fields' => [
+                            [
+                                'key' => 'field_vid_poster',
+                                'label' => __('Cover Image (Thumbnail)', 'dockspace'),
+                                'name' => 'poster',
+                                'type' => 'image',
+                                'return_format' => 'array',
+                                'preview_size' => 'medium',
+                            ],
+                            [
+                                'key' => 'field_vid_url',
+                                'label' => __('Video URL', 'dockspace'),
+                                'name' => 'video_url',
+                                'type' => 'url',
+                                'instructions' => __('YouTube or Vimeo URL', 'dockspace'),
+                            ],
+                            [
+                                'key' => 'field_vid_headline',
+                                'label' => __('Overlay Headline (Optional)', 'dockspace'),
+                                'name' => 'headline',
+                                'type' => 'text',
+                            ],
+                        ],
+                    ],
+
+                    // ===========================================
+                    // CTA STRIP MODULE
+                    // ===========================================
+                    'layout_cta_strip' => [
+                        'key' => 'layout_cta_strip',
+                        'name' => 'cta_strip',
+                        'label' => __('Call to Action (Strip)', 'dockspace'),
+                        'display' => 'block',
+                        'sub_fields' => [
+                            [
+                                'key' => 'field_cta_strip_text',
+                                'label' => __('Headline / Text', 'dockspace'),
+                                'name' => 'text',
+                                'type' => 'text',
+                            ],
+                            [
+                                'key' => 'field_cta_strip_btn_label',
+                                'label' => __('Button Label', 'dockspace'),
+                                'name' => 'btn_label',
+                                'type' => 'text',
+                            ],
+                            [
+                                'key' => 'field_cta_strip_btn_link',
+                                'label' => __('Button Link', 'dockspace'),
+                                'name' => 'btn_link',
+                                'type' => 'url',
+                            ],
+                            [
+                                'key' => 'field_cta_strip_bg',
+                                'label' => __('Background', 'dockspace'),
+                                'name' => 'bg_style',
+                                'type' => 'select',
+                                'choices' => [
+                                    'primary' => __('Primary Color', 'dockspace'),
+                                    'accent' => __('Accent Color', 'dockspace'),
+                                    'dark' => __('Dark / Black', 'dockspace'),
+                                ],
+                                'default_value' => 'primary',
+                            ],
+                        ],
+                    ],
+
                 ],
                 'button_label' => __('Add Module', 'dockspace'),
             ],
@@ -1071,12 +1422,57 @@ add_action('acf/init', function() {
                 'type' => 'color_picker',
                 'default_value' => '#f5f5f5',
             ],
+            [
+                'key' => 'field_color_accent',
+                'label' => __('Accent Color (Highlights / Links)', 'dockspace'),
+                'name' => 'color_accent',
+                'type' => 'color_picker',
+                'default_value' => '#0073aa',
+            ],
             
             // TAB: Typografie
             [
                 'key' => 'field_tab_typography',
                 'label' => __('Typography', 'dockspace'),
                 'type' => 'tab',
+            ],
+            
+            // Global Typography Settings
+            [
+                'key' => 'field_msg_typography_global',
+                'label' => __('Global Scale', 'dockspace'),
+                'name' => '',
+                'type' => 'message',
+            ],
+            [
+                'key' => 'field_font_size_base',
+                'label' => __('Base Font Size', 'dockspace'),
+                'instructions' => __('Sets the root font size. All other sizes scale relative to this.', 'dockspace'),
+                'name' => 'font_size_base',
+                'type' => 'select',
+                'choices' => [
+                    '14px' => '14px (Compact)',
+                    '15px' => '15px',
+                    '16px' => '16px (Standard)',
+                    '17px' => '17px',
+                    '18px' => '18px (Large)',
+                ],
+                'default_value' => '16px',
+                'wrapper' => ['width' => '50'],
+            ],
+            [
+                'key' => 'field_line_height_scale',
+                'label' => __('Line Height Strength', 'dockspace'),
+                'instructions' => __('Density of body text.', 'dockspace'),
+                'name' => 'line_height_scale',
+                'type' => 'select',
+                'choices' => [
+                    '1.4' => __('Tight (1.4)', 'dockspace'),
+                    '1.6' => __('Normal (1.6)', 'dockspace'),
+                    '1.8' => __('Loose (1.8)', 'dockspace'),
+                ],
+                'default_value' => '1.6',
+                'wrapper' => ['width' => '50'],
             ],
             
             // ===========================================
@@ -1283,11 +1679,138 @@ add_action('acf/init', function() {
                 ],
             ],
 
+            // TAB: Design & Layout
+            [
+                'key' => 'field_tab_design',
+                'label' => __('Design & Layout', 'dockspace'),
+                'type' => 'tab',
+            ],
+            
+            // Buttons
+            [
+                'key' => 'field_msg_buttons',
+                'label' => __('Button Styles', 'dockspace'),
+                'name' => '',
+                'type' => 'message',
+            ],
+            [
+                'key' => 'field_button_radius',
+                'label' => __('Button Radius', 'dockspace'),
+                'name' => 'button_radius',
+                'type' => 'select',
+                'choices' => [
+                    '0px' => __('Square', 'dockspace'),
+                    '6px' => __('Rounded', 'dockspace'),
+                    '9999px' => __('Pill / Capsule', 'dockspace'),
+                ],
+                'default_value' => '6px',
+                'wrapper' => ['width' => '33'],
+            ],
+            [
+                'key' => 'field_button_style',
+                'label' => __('Button Style', 'dockspace'),
+                'name' => 'button_style',
+                'type' => 'select',
+                'choices' => [
+                    'flat' => __('Flat (Solid Color)', 'dockspace'),
+                    'gradient' => __('Gradient', 'dockspace'),
+                    'outline' => __('Outline', 'dockspace'),
+                ],
+                'default_value' => 'flat',
+                'wrapper' => ['width' => '33'],
+            ],
+            [
+                'key' => 'field_button_shadow',
+                'label' => __('Button Shadow', 'dockspace'),
+                'name' => 'button_shadow',
+                'type' => 'select',
+                'choices' => [
+                    'none' => __('None', 'dockspace'),
+                    'small' => __('Soft / Small', 'dockspace'),
+                    'medium' => __('Medium', 'dockspace'),
+                    'large' => __('Hard / Large', 'dockspace'),
+                ],
+                'default_value' => 'small',
+                'wrapper' => ['width' => '33'],
+            ],
+
+            // Layout
+            [
+                'key' => 'field_msg_layout',
+                'label' => __('Layout & Animations', 'dockspace'),
+                'name' => '',
+                'type' => 'message',
+            ],
+            [
+                'key' => 'field_page_transitions',
+                'label' => __('Page Transitions', 'dockspace'),
+                'instructions' => __('Enable fade-in effect on page load.', 'dockspace'),
+                'name' => 'page_transitions',
+                'type' => 'true_false',
+                'ui' => 1,
+            ],
+            [
+                'key' => 'field_container_width_narrow',
+                'label' => __('Narrow Container', 'dockspace'),
+                'name' => 'container_width_narrow',
+                'type' => 'number',
+                'append' => 'px',
+                'default_value' => 768,
+                'wrapper' => ['width' => '50'],
+            ],
+            [
+                'key' => 'field_container_width_wide',
+                'label' => __('Wide Container', 'dockspace'),
+                'name' => 'container_width_wide',
+                'type' => 'number',
+                'append' => 'px',
+                'default_value' => 1280,
+                'wrapper' => ['width' => '50'],
+            ],
+
+            // TAB: Footer
             // TAB: Footer
             [
                 'key' => 'field_tab_footer',
                 'label' => __('Footer', 'dockspace'),
                 'type' => 'tab',
+            ],
+            
+            // Layout Settings
+            [
+                'key' => 'field_msg_footer_layout',
+                'label' => __('Layout', 'dockspace'),
+                'name' => '',
+                'type' => 'message',
+            ],
+            [
+                'key' => 'field_footer_layout',
+                'label' => __('Footer Columns', 'dockspace'),
+                'name' => 'footer_layout',
+                'type' => 'select',
+                'choices' => [
+                    '4' => '4 Columns (Brand, Nav, Links, Newsletter)',
+                    '3' => '3 Columns (Brand, Nav, Newsletter)',
+                    '2' => '2 Columns (Brand, Nav+Newsletter)',
+                ],
+                'default_value' => '4',
+                'wrapper' => ['width' => '50'],
+            ],
+
+            // Content Settings
+            [
+                'key' => 'field_msg_footer_content',
+                'label' => __('Content', 'dockspace'),
+                'name' => '',
+                'type' => 'message',
+            ],
+            [
+                'key' => 'field_footer_brand_text',
+                'label' => __('Brand / About Text', 'dockspace'),
+                'name' => 'footer_brand_text',
+                'type' => 'textarea',
+                'instructions' => __('Short description displayed in the first column.', 'dockspace'),
+                'rows' => 3,
             ],
             [
                 'key' => 'field_footer_copyright',
@@ -1324,6 +1847,51 @@ add_action('acf/init', function() {
                         'type' => 'url',
                     ],
                 ]
+            ],
+
+            // Newsletter Settings
+            [
+                'key' => 'field_msg_footer_newsletter',
+                'label' => __('Newsletter', 'dockspace'),
+                'name' => '',
+                'type' => 'message',
+            ],
+            [
+                'key' => 'field_footer_newsletter_enable',
+                'label' => __('Enable Newsletter', 'dockspace'),
+                'name' => 'footer_newsletter_enable',
+                'type' => 'true_false',
+                'ui' => 1,
+            ],
+            [
+                'key' => 'field_footer_newsletter_title',
+                'label' => __('Newsletter Title', 'dockspace'),
+                'name' => 'footer_newsletter_title',
+                'type' => 'text',
+                'default_value' => 'Keep in touch',
+                'conditional_logic' => [
+                    [[ 'field' => 'field_footer_newsletter_enable', 'operator' => '==', 'value' => '1' ]]
+                ],
+            ],
+            [
+                'key' => 'field_footer_newsletter_text',
+                'label' => __('Newsletter Intro', 'dockspace'),
+                'name' => 'footer_newsletter_text',
+                'type' => 'textarea',
+                'rows' => 2,
+                'conditional_logic' => [
+                    [[ 'field' => 'field_footer_newsletter_enable', 'operator' => '==', 'value' => '1' ]]
+                ],
+            ],
+            [
+                'key' => 'field_footer_newsletter_shortcode',
+                'label' => __('Form Shortcode', 'dockspace'),
+                'name' => 'footer_newsletter_shortcode',
+                'type' => 'text',
+                'placeholder' => '[gravityform id="1"]',
+                'conditional_logic' => [
+                    [[ 'field' => 'field_footer_newsletter_enable', 'operator' => '==', 'value' => '1' ]]
+                ],
             ],
         ],
         'location' => [

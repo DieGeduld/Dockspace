@@ -92,3 +92,30 @@ a {
     margin-left: -50vw;
     margin-right: -50vw;
 }
+
+/* Global Button Styles */
+.btn {
+    @apply inline-flex items-center justify-center px-6 py-3 font-medium transition-all duration-200 cursor-pointer;
+
+    border-radius: var(--theme-btn-radius);
+    box-shadow: var(--theme-btn-shadow);
+    background: var(--theme-btn-bg);
+    color: var(--theme-btn-text);
+    border: var(--theme-btn-border);
+}
+
+.btn:hover {
+    filter: var(--theme-btn-hover-filter);
+    transform: translateY(-1px);
+}
+
+/* Container Variants */
+.container-narrow {
+    @apply mx-auto px-4;
+    max-width: var(--theme-container-narrow);
+}
+
+.container-wide {
+    @apply mx-auto px-4;
+    max-width: var(--theme-container-wide);
+}

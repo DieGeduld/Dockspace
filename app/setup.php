@@ -101,6 +101,7 @@ add_action('after_setup_theme', function () {
     register_nav_menus([
         'header_navigation' => __('Header Menu', 'dockspace'),
         'footer_navigation' => __('Footer Menu', 'dockspace'),
+        'footer_legal' => __('Legal Menu (Footer Bottom)', 'dockspace'),
     ]);
 
     /**
@@ -241,13 +242,87 @@ add_action('wp_head', function () {
     // 2. Output CSS Variables
     $primary = get_field('color_primary', 'option') ?: '#333333';
     $secondary = get_field('color_secondary', 'option') ?: '#f5f5f5';
+    $accent = get_field('color_accent', 'option') ?: '#0073aa';
+
+    // Button Settings
+    $btn_radius = get_field('button_radius', 'option') ?: '6px';
+    $btn_shadow_key = get_field('button_shadow', 'option') ?: 'small';
+    $btn_style = get_field('button_style', 'option') ?: 'flat';
+    
+    // Shadow Map
+    $shadows = [
+        'none' => 'none',
+        'small' => '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+        'medium' => '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
+        'large' => '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+    ];
+    $btn_shadow_val = $shadows[$btn_shadow_key] ?? $shadows['small'];
+
+    // Layout
+    $container_narrow = get_field('container_width_narrow', 'option') ?: 768;
+    $container_wide = get_field('container_width_wide', 'option') ?: 1280;
+    
+    // Page Transitions
+    $page_transitions = get_field('page_transitions', 'option');
+
+    // Button Style Logic
+    $btn_bg = 'var(--theme-color-primary)';
+    $btn_text = '#ffffff';
+    $btn_border = '1px solid transparent';
+    $btn_hover_filter = 'brightness(110%)';
+
+    if ($btn_style === 'outline') {
+        $btn_bg = 'transparent';
+        $btn_text = 'var(--theme-color-primary)';
+        $btn_border = '2px solid var(--theme-color-primary)';
+        $btn_hover_filter = 'opacity(0.8)'; // Different hover for outline
+    } elseif ($btn_style === 'gradient') {
+        $btn_bg = 'linear-gradient(135deg, var(--theme-color-primary) 0%, var(--theme-color-accent) 100%)';
+    }
+
+    // Typography Scale
+    $font_base = get_field('font_size_base', 'option') ?: '16px';
+    $line_height = get_field('line_height_scale', 'option') ?: '1.6';
 
     echo "<style>:root {
         --theme-color-primary: {$primary};
         --theme-color-secondary: {$secondary};
+        --theme-color-accent: {$accent};
         --theme-font-sans: {$css_vars['body']};
         --theme-font-heading: {$css_vars['heading']};
-    }</style>";
+        
+        /* Typography Scale */
+        --theme-font-base: {$font_base};
+        --theme-line-height: {$line_height};
+
+        /* Buttons */
+        --theme-btn-radius: {$btn_radius};
+        --theme-btn-shadow: {$btn_shadow_val};
+        --theme-btn-bg: {$btn_bg};
+        --theme-btn-text: {$btn_text};
+        --theme-btn-border: {$btn_border};
+        --theme-btn-hover-filter: {$btn_hover_filter};
+        
+        /* Containers */
+        --theme-container-narrow: {$container_narrow}px;
+        --theme-container-wide: {$container_wide}px;
+    }
+    
+    html { font-size: var(--theme-font-base); }
+    body { line-height: var(--theme-line-height); }
+    ";
+    
+    // Page Transition Styles
+    if ($page_transitions) {
+        echo "body { opacity: 0; transition: opacity 0.4s ease-in-out; } body.page-loaded { opacity: 1; }";
+    }
+    
+    echo "</style>";
+
+    // Page Transition Script
+    if ($page_transitions) {
+        echo "<script>window.addEventListener('DOMContentLoaded', function() { document.body.classList.add('page-loaded'); });</script>";
+    }
 }, 10);
 
 /**
