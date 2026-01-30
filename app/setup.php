@@ -163,40 +163,76 @@ add_action('wp_head', function () {
     }
 
     // 1. Typography Logic
-    $font_source = get_field('font_source', 'option') ?: 'google';
-    $font_css_value = '"Open Sans", sans-serif'; // Default
+    $fonts = [
+        'body' => [
+            'source' => get_field('font_source', 'option') ?: 'google',
+            'google_name' => get_field('font_google_name', 'option') ?: 'Open Sans',
+            'google_weights' => get_field('font_google_weights', 'option') ?: '400;600;700',
+            'custom_name' => get_field('font_custom_name', 'option'),
+            'custom_embed' => get_field('font_custom_embed', 'option'),
+            'fallback' => '"Open Sans", sans-serif',
+        ],
+        'heading' => [
+            'source' => get_field('heading_font_source', 'option') ?: 'google',
+            'google_name' => get_field('heading_font_google_name', 'option') ?: 'Montserrat',
+            'google_weights' => get_field('heading_font_google_weights', 'option') ?: '700',
+            'custom_name' => get_field('heading_font_custom_name', 'option'),
+            'custom_embed' => get_field('heading_font_custom_embed', 'option'),
+            'fallback' => '"Montserrat", sans-serif',
+        ]
+    ];
 
-    if ($font_source === 'google') {
-        $google_name = get_field('font_google_name', 'option') ?: 'Open Sans';
-        $google_weights = get_field('font_google_weights', 'option') ?: '400;600;700';
+    $css_vars = [];
+    $google_requests = [];
+
+    foreach ($fonts as $key => $font) {
+        $css_val = $font['fallback'];
+
+        if ($font['source'] === 'google') {
+            $name = $font['google_name'];
+            $weights = $font['google_weights'];
+            
+            // Normalize weights
+            $weights = str_replace([',', ' '], ';', $weights);
+            $weights = trim($weights, ';');
+            $weight_array = explode(';', $weights);
+
+            // Collect for URL generation
+            if (!isset($google_requests[$name])) {
+                $google_requests[$name] = [];
+            }
+            $google_requests[$name] = array_merge($google_requests[$name], $weight_array);
+
+            $css_val = '"' . $name . '", sans-serif';
+        } elseif ($font['source'] === 'custom') {
+            if ($font['custom_embed']) {
+                echo $font['custom_embed'] . "\n";
+            }
+            if ($font['custom_name']) {
+                $css_val = $font['custom_name'];
+            }
+        }
         
-        // Prepare URL
-        $url_name = str_replace(' ', '+', $google_name);
-        $weights_list = str_replace([',', ' '], ';', $google_weights); // Ensure semicolons
-        $weights_list = trim($weights_list, ';'); // Cleanup
+        $css_vars[$key] = $css_val;
+    }
+
+    // Build Google Fonts URL
+    if (!empty($google_requests)) {
+        $families = [];
+        foreach ($google_requests as $name => $weights) {
+            $unique_weights = array_unique($weights);
+            sort($unique_weights);
+            $weight_str = implode(';', $unique_weights);
+            $url_name = str_replace(' ', '+', $name);
+            $families[] = "family={$url_name}:wght@{$weight_str}";
+        }
         
-        $font_url = "https://fonts.googleapis.com/css2?family={$url_name}:wght@{$weights_list}&display=block";
+        $query = implode('&', $families);
+        $font_url = "https://fonts.googleapis.com/css2?{$query}&display=block";
         
-        // Output Link
         echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
         echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
         echo '<link href="' . esc_url($font_url) . '" rel="stylesheet">';
-        
-        // Set CSS Value
-        $font_css_value = '"' . $google_name . '", sans-serif';
-        
-    } elseif ($font_source === 'custom') {
-        // Output Custom Embed if present
-        $custom_embed = get_field('font_custom_embed', 'option');
-        if ($custom_embed) {
-            echo $custom_embed;
-        }
-        
-        // Get custom name
-        $custom_name = get_field('font_custom_name', 'option');
-        if ($custom_name) {
-            $font_css_value = $custom_name;
-        }
     }
 
     // 2. Output CSS Variables
@@ -206,8 +242,8 @@ add_action('wp_head', function () {
     echo "<style>:root {
         --theme-color-primary: {$primary};
         --theme-color-secondary: {$secondary};
-        --theme-font-sans: {$font_css_value};
-        --theme-font-heading: {$font_css_value};
+        --theme-font-sans: {$css_vars['body']};
+        --theme-font-heading: {$css_vars['heading']};
     }</style>";
 }, 10);
 
