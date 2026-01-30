@@ -869,6 +869,9 @@ add_action('acf/init', function() {
                     'image' => __('Image / Logo', 'dockspace'),
                 ],
                 'default_value' => 'text',
+                'wrapper' => [
+                    'width' => '25',
+                ],
             ],
             [
                 'key' => 'field_company_name',
@@ -885,6 +888,9 @@ add_action('acf/init', function() {
                     ],
                 ],
                 'default_value' => 'Company Name',
+                'wrapper' => [
+                    'width' => '75',
+                ],
             ],
             [
                 'key' => 'field_logo_image',
@@ -893,6 +899,9 @@ add_action('acf/init', function() {
                 'type' => 'image',
                 'return_format' => 'array',
                 'preview_size' => 'medium',
+                'wrapper' => [
+                    'width' => '50',
+                ],
                 'conditional_logic' => [
                     [
                         [
@@ -912,6 +921,9 @@ add_action('acf/init', function() {
                 'default_value' => 40,
                 'min' => 20,
                 'max' => 150,
+                'wrapper' => [
+                    'width' => '25',
+                ],
                 'conditional_logic' => [
                     [
                         [
