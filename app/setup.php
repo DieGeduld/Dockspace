@@ -163,21 +163,24 @@ add_action('wp_head', function () {
     }
 
     // 1. Typography Logic
+    $body_settings = get_field('typography_body', 'option') ?: [];
+    $heading_settings = get_field('typography_heading', 'option') ?: [];
+
     $fonts = [
         'body' => [
-            'source' => get_field('font_source', 'option') ?: 'google',
-            'google_name' => get_field('font_google_name', 'option') ?: 'Open Sans',
-            'google_weights' => get_field('font_google_weights', 'option') ?: '400;600;700',
-            'custom_name' => get_field('font_custom_name', 'option'),
-            'custom_embed' => get_field('font_custom_embed', 'option'),
+            'source' => $body_settings['font_source'] ?? 'google',
+            'google_name' => $body_settings['font_google_name'] ?? 'Open Sans',
+            'google_weights' => $body_settings['font_google_weights'] ?? '400;600;700',
+            'custom_name' => $body_settings['font_custom_name'] ?? '',
+            'custom_embed' => $body_settings['font_custom_embed'] ?? '',
             'fallback' => '"Open Sans", sans-serif',
         ],
         'heading' => [
-            'source' => get_field('heading_font_source', 'option') ?: 'google',
-            'google_name' => get_field('heading_font_google_name', 'option') ?: 'Montserrat',
-            'google_weights' => get_field('heading_font_google_weights', 'option') ?: '700',
-            'custom_name' => get_field('heading_font_custom_name', 'option'),
-            'custom_embed' => get_field('heading_font_custom_embed', 'option'),
+            'source' => $heading_settings['heading_font_source'] ?? 'google',
+            'google_name' => $heading_settings['heading_font_google_name'] ?? 'Montserrat',
+            'google_weights' => $heading_settings['heading_font_google_weights'] ?? '700',
+            'custom_name' => $heading_settings['heading_font_custom_name'] ?? '',
+            'custom_embed' => $heading_settings['heading_font_custom_embed'] ?? '',
             'fallback' => '"Montserrat", sans-serif',
         ]
     ];

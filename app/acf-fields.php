@@ -950,200 +950,206 @@ add_action('acf/init', function() {
                 'label' => __('Typography', 'dockspace'),
                 'type' => 'tab',
             ],
-
-            // ===========================================
-            // BODY FONT (Exisitng fields reused)
-            // ===========================================
-            [
-                'key' => 'field_msg_body_font',
-                'label' => __('Body Text', 'dockspace'),
-                'name' => '',
-                'type' => 'message',
-                'message' => __('Settings for the main body text (Fließtext).', 'dockspace'),
-            ],
-            [
-                'key' => 'field_font_source',
-                'label' => __('Body Font Source', 'dockspace'),
-                'name' => 'font_source',
-                'type' => 'select',
-                'choices' => [
-                    'google' => __('Google Font', 'dockspace'),
-                    'custom' => __('Custom / Manual', 'dockspace'),
-                ],
-                'default_value' => 'google',
-            ],
             
-            // Body Google Font
-            [
-                'key' => 'field_font_google_name',
-                'label' => __('Body Font Name (Google)', 'dockspace'),
-                'name' => 'font_google_name',
-                'type' => 'text',
-                'instructions' => __('Exact name of the font on Google Fonts (e.g. "Open Sans").', 'dockspace'),
-                'default_value' => 'Open Sans',
-                'wrapper' => [
-                    'class' => 'acf-google-font-name',
-                ],
-                'conditional_logic' => [
-                    [
-                        [
-                            'field' => 'field_font_source',
-                            'operator' => '==',
-                            'value' => 'google',
-                        ],
-                    ],
-                ],
-            ],
-            [
-                'key' => 'field_font_google_weights',
-                'label' => __('Body Font Weights', 'dockspace'),
-                'name' => 'font_google_weights',
-                'type' => 'text',
-                'instructions' => __('Desired weights (e.g. 400;600;700).', 'dockspace'),
-                'default_value' => '400;600;700',
-                'wrapper' => [
-                    'class' => 'acf-google-font-weights',
-                ],
-                'conditional_logic' => [
-                    [
-                        [
-                            'field' => 'field_font_source',
-                            'operator' => '==',
-                            'value' => 'google',
-                        ],
-                    ],
-                ],
-            ],
-
-            // Body Custom Font
-            [
-                'key' => 'field_font_custom_name',
-                'label' => __('Body CSS Font-Family', 'dockspace'),
-                'name' => 'font_custom_name',
-                'type' => 'text',
-                'instructions' => __('CSS value (e.g. "My Custom Font", sans-serif).', 'dockspace'),
-                'conditional_logic' => [
-                    [
-                        [
-                            'field' => 'field_font_source',
-                            'operator' => '==',
-                            'value' => 'custom',
-                        ],
-                    ],
-                ],
-            ],
-            [
-                'key' => 'field_font_custom_embed',
-                'label' => __('Body Font Embed Code', 'dockspace'),
-                'name' => 'font_custom_embed',
-                'type' => 'textarea',
-                'instructions' => __('Link tag or @font-face CSS.', 'dockspace'),
-                'rows' => 3,
-                'conditional_logic' => [
-                    [
-                        [
-                            'field' => 'field_font_source',
-                            'operator' => '==',
-                            'value' => 'custom',
-                        ],
-                    ],
-                ],
-            ],
-
             // ===========================================
-            // HEADING FONT (New fields)
+            // COLUMN 1: HEADINGS (Left)
             // ===========================================
             [
-                'key' => 'field_msg_heading_font',
+                'key' => 'field_group_typography_heading',
                 'label' => __('Headings', 'dockspace'),
-                'name' => '',
-                'type' => 'message',
-                'message' => __('Settings for headlines (h1-h6).', 'dockspace'),
-            ],
-            [
-                'key' => 'field_heading_font_source',
-                'label' => __('Heading Font Source', 'dockspace'),
-                'name' => 'heading_font_source',
-                'type' => 'select',
-                'choices' => [
-                    'google' => __('Google Font', 'dockspace'),
-                    'custom' => __('Custom / Manual', 'dockspace'),
-                ],
-                'default_value' => 'google',
-            ],
-            
-            // Heading Google Font
-            [
-                'key' => 'field_heading_font_google_name',
-                'label' => __('Heading Font Name (Google)', 'dockspace'),
-                'name' => 'heading_font_google_name',
-                'type' => 'text',
-                'instructions' => __('Exact name of the font on Google Fonts (e.g. "Montserrat").', 'dockspace'),
-                'default_value' => 'Montserrat',
+                'name' => 'typography_heading',
+                'type' => 'group',
+                'layout' => 'block',
                 'wrapper' => [
-                    'class' => 'acf-google-font-name',
+                    'width' => '50',
                 ],
-                'conditional_logic' => [
+                'sub_fields' => [
                     [
-                        [
-                            'field' => 'field_heading_font_source',
-                            'operator' => '==',
-                            'value' => 'google',
+                        'key' => 'field_heading_font_source',
+                        'label' => __('Heading Font Source', 'dockspace'),
+                        'name' => 'heading_font_source',
+                        'type' => 'select',
+                        'choices' => [
+                            'google' => __('Google Font', 'dockspace'),
+                            'custom' => __('Custom / Manual', 'dockspace'),
+                        ],
+                        'default_value' => 'google',
+                    ],
+                    // Heading Google Font
+                    [
+                        'key' => 'field_heading_font_google_name',
+                        'label' => __('Heading Font Name (Google)', 'dockspace'),
+                        'name' => 'heading_font_google_name',
+                        'type' => 'text',
+                        'instructions' => __('Exact name (e.g. "Montserrat").', 'dockspace'),
+                        'default_value' => 'Montserrat',
+                        'wrapper' => [
+                            'class' => 'acf-google-font-name',
+                        ],
+                        'conditional_logic' => [
+                            [
+                                [
+                                    'field' => 'field_heading_font_source',
+                                    'operator' => '==',
+                                    'value' => 'google',
+                                ],
+                            ],
                         ],
                     ],
-                ],
-            ],
-            [
-                'key' => 'field_heading_font_google_weights',
-                'label' => __('Heading Font Weights', 'dockspace'),
-                'name' => 'heading_font_google_weights',
-                'type' => 'text',
-                'instructions' => __('Desired weights (e.g. 700;800).', 'dockspace'),
-                'default_value' => '700',
-                'wrapper' => [
-                    'class' => 'acf-google-font-weights',
-                ],
-                'conditional_logic' => [
                     [
-                        [
-                            'field' => 'field_heading_font_source',
-                            'operator' => '==',
-                            'value' => 'google',
+                        'key' => 'field_heading_font_google_weights',
+                        'label' => __('Heading Font Weights', 'dockspace'),
+                        'name' => 'heading_font_google_weights',
+                        'type' => 'text',
+                        'instructions' => __('Desired weights (e.g. 700;800).', 'dockspace'),
+                        'default_value' => '700',
+                        'wrapper' => [
+                            'class' => 'acf-google-font-weights',
+                        ],
+                        'conditional_logic' => [
+                            [
+                                [
+                                    'field' => 'field_heading_font_source',
+                                    'operator' => '==',
+                                    'value' => 'google',
+                                ],
+                            ],
+                        ],
+                    ],
+                    // Heading Custom Font
+                    [
+                        'key' => 'field_heading_font_custom_name',
+                        'label' => __('Heading CSS Font-Family', 'dockspace'),
+                        'name' => 'heading_font_custom_name',
+                        'type' => 'text',
+                        'instructions' => __('CSS value (e.g. "My Heading Font", serif).', 'dockspace'),
+                        'conditional_logic' => [
+                            [
+                                [
+                                    'field' => 'field_heading_font_source',
+                                    'operator' => '==',
+                                    'value' => 'custom',
+                                ],
+                            ],
+                        ],
+                    ],
+                    [
+                        'key' => 'field_heading_font_custom_embed',
+                        'label' => __('Heading Font Embed Code', 'dockspace'),
+                        'name' => 'heading_font_custom_embed',
+                        'type' => 'textarea',
+                        'instructions' => __('Link tag or @font-face CSS.', 'dockspace'),
+                        'rows' => 3,
+                        'conditional_logic' => [
+                            [
+                                [
+                                    'field' => 'field_heading_font_source',
+                                    'operator' => '==',
+                                    'value' => 'custom',
+                                ],
+                            ],
                         ],
                     ],
                 ],
             ],
 
-            // Heading Custom Font
+            // ===========================================
+            // COLUMN 2: BODY TEXT (Right)
+            // ===========================================
             [
-                'key' => 'field_heading_font_custom_name',
-                'label' => __('Heading CSS Font-Family', 'dockspace'),
-                'name' => 'heading_font_custom_name',
-                'type' => 'text',
-                'instructions' => __('CSS value (e.g. "My Heading Font", serif).', 'dockspace'),
-                'conditional_logic' => [
+                'key' => 'field_group_typography_body',
+                'label' => __('Body Text', 'dockspace'),
+                'name' => 'typography_body',
+                'type' => 'group',
+                'layout' => 'block',
+                'wrapper' => [
+                    'width' => '50',
+                ],
+                'sub_fields' => [
                     [
-                        [
-                            'field' => 'field_heading_font_source',
-                            'operator' => '==',
-                            'value' => 'custom',
+                        'key' => 'field_font_source',
+                        'label' => __('Body Font Source', 'dockspace'),
+                        'name' => 'font_source',
+                        'type' => 'select',
+                        'choices' => [
+                            'google' => __('Google Font', 'dockspace'),
+                            'custom' => __('Custom / Manual', 'dockspace'),
+                        ],
+                        'default_value' => 'google',
+                    ],
+                    // Body Google Font
+                    [
+                        'key' => 'field_font_google_name',
+                        'label' => __('Body Font Name (Google)', 'dockspace'),
+                        'name' => 'font_google_name',
+                        'type' => 'text',
+                        'instructions' => __('Exact name (e.g. "Open Sans").', 'dockspace'),
+                        'default_value' => 'Open Sans',
+                        'wrapper' => [
+                            'class' => 'acf-google-font-name',
+                        ],
+                        'conditional_logic' => [
+                            [
+                                [
+                                    'field' => 'field_font_source',
+                                    'operator' => '==',
+                                    'value' => 'google',
+                                ],
+                            ],
                         ],
                     ],
-                ],
-            ],
-            [
-                'key' => 'field_heading_font_custom_embed',
-                'label' => __('Heading Font Embed Code', 'dockspace'),
-                'name' => 'heading_font_custom_embed',
-                'type' => 'textarea',
-                'instructions' => __('Link tag or @font-face CSS.', 'dockspace'),
-                'rows' => 3,
-                'conditional_logic' => [
                     [
-                        [
-                            'field' => 'field_heading_font_source',
-                            'operator' => '==',
-                            'value' => 'custom',
+                        'key' => 'field_font_google_weights',
+                        'label' => __('Body Font Weights', 'dockspace'),
+                        'name' => 'font_google_weights',
+                        'type' => 'text',
+                        'instructions' => __('Desired weights (e.g. 400;600;700).', 'dockspace'),
+                        'default_value' => '400;600;700',
+                        'wrapper' => [
+                            'class' => 'acf-google-font-weights',
+                        ],
+                        'conditional_logic' => [
+                            [
+                                [
+                                    'field' => 'field_font_source',
+                                    'operator' => '==',
+                                    'value' => 'google',
+                                ],
+                            ],
+                        ],
+                    ],
+                    // Body Custom Font
+                    [
+                        'key' => 'field_font_custom_name',
+                        'label' => __('Body CSS Font-Family', 'dockspace'),
+                        'name' => 'font_custom_name',
+                        'type' => 'text',
+                        'instructions' => __('CSS value (e.g. "My Custom Font", sans-serif).', 'dockspace'),
+                        'conditional_logic' => [
+                            [
+                                [
+                                    'field' => 'field_font_source',
+                                    'operator' => '==',
+                                    'value' => 'custom',
+                                ],
+                            ],
+                        ],
+                    ],
+                    [
+                        'key' => 'field_font_custom_embed',
+                        'label' => __('Body Font Embed Code', 'dockspace'),
+                        'name' => 'font_custom_embed',
+                        'type' => 'textarea',
+                        'instructions' => __('Link tag or @font-face CSS.', 'dockspace'),
+                        'rows' => 3,
+                        'conditional_logic' => [
+                            [
+                                [
+                                    'field' => 'field_font_source',
+                                    'operator' => '==',
+                                    'value' => 'custom',
+                                ],
+                            ],
                         ],
                     ],
                 ],
