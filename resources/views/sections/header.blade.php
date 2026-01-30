@@ -1,61 +1,130 @@
-<header class="sticky top-0 bg-white z-50 border-b border-gray-100 font-sans text-primary">
+@php
+    // Theme Options
+    $sticky = get_field('header_sticky', 'option');
+    $transparent = get_field('header_transparent', 'option');
+    
+    // Header Columns
+    $columns = [
+        'left' => get_field('header_left', 'option'),
+        'center' => get_field('header_center', 'option'),
+        'right' => get_field('header_right', 'option'),
+    ];
+
+    // Logo Settings
+    $logoType = get_field('logo_type', 'option') ?: 'text';
+    $logoId = get_field('logo_image', 'option');
+    $logoHeight = get_field('logo_height', 'option') ?: 40;
+    
+    // Navigation Data
+    $locations = get_nav_menu_locations();
+    $headerMenuId = $locations['header_navigation'] ?? null;
+    $headerItems = $headerMenuId ? wp_get_nav_menu_items($headerMenuId) : [];
+
+    // Classes
+    $headerClasses = 'z-50 border-b border-gray-100 font-sans transition-all duration-300';
+    $headerClasses .= $sticky ? ' sticky top-0' : ' relative';
+    
+    if ($transparent) {
+        $headerClasses .= ' absolute top-0 left-0 right-0 bg-transparent border-none text-white';
+    } else {
+        $headerClasses .= ' bg-white text-primary';
+    }
+@endphp
+
+<header class="{{ $headerClasses }}" id="main-header" {{ $transparent ? 'data-transparent="true"' : '' }}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-          <!-- Logo -->
-          <a href="{{ home_url('/') }}" class="flex items-center shrink-0">
-            @php
-                $logoType = get_field('logo_type', 'option') ?: 'text';
+      <div class="flex items-center justify-between h-16">
+          
+          @foreach(['left', 'center', 'right'] as $colName)
+            @php 
+                $modules = $columns[$colName]; 
+                $alignClass = match($colName) {
+                    'left' => 'justify-start mr-auto',
+                    'center' => 'justify-center mx-auto absolute left-0 right-0 pointer-events-none', // Absolute center to avoid shifting
+                    'right' => 'justify-end ml-auto',
+                };
             @endphp
 
-            @if($logoType === 'image' && ($logoId = get_field('logo_image', 'option')))
-                @php
-                    $logoHeight = get_field('logo_height', 'option') ?: 40;
-                @endphp
-                <img src="{{ $logoId['url'] }}" alt="{{ $logoId['alt'] ?: get_bloginfo('name') }}" class="h-auto w-auto" style="max-height: {{ $logoHeight }}px;">
-            @else
-                <span class="text-xl font-bold tracking-tight">
-                    {{ get_field('company_name', 'option') ?: get_bloginfo('name') }}
-                </span>
-            @endif
-          </a>
-          
-          <!-- Desktop Navigation -->
-          <!-- Desktop Navigation -->
-          @php
-            $locations = get_nav_menu_locations();
-            $headerMenuId = $locations['header_navigation'] ?? null;
-            $headerItems = $headerMenuId ? wp_get_nav_menu_items($headerMenuId) : [];
-          @endphp
-
-          @if($headerItems)
-          <nav class="hidden md:flex items-center space-x-8">
-              @foreach($headerItems as $item)
-                <a href="{{ $item->url }}" class="text-sm tracking-wide hover:text-gray-600 transition-colors">{{ $item->title }}</a>
-                @if(!$loop->last)
-                    <span class="text-gray-300">|</span>
+            <div class="flex items-center {{ $alignClass }} h-full gap-4 {{ $colName === 'center' ? '' : 'relative z-10' }}">
+                @if($colName === 'center')
+                    <div class="pointer-events-auto flex items-center gap-4">
                 @endif
-              @endforeach
-          </nav>
-          @endif
-          
-          <!-- Mobile Menu Button -->
-          <button id="menu-toggle" class="md:hidden p-2" aria-label="Menü öffnen">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-              </svg>
-          </button>
+
+                @if($modules)
+                    @foreach($modules as $module)
+                        @switch($module['acf_fc_layout'])
+                            
+                            @case('logo')
+                                <a href="{{ home_url('/') }}" class="flex items-center shrink-0">
+                                    @if($logoType === 'image' && $logoId)
+                                        <img src="{{ $logoId['url'] }}" alt="{{ $logoId['alt'] ?: get_bloginfo('name') }}" class="h-auto w-auto object-contain" style="max-height: {{ $logoHeight }}px;">
+                                    @else
+                                        <span class="text-xl font-bold tracking-tight whitespace-nowrap">
+                                            {{ get_field('company_name', 'option') ?: get_bloginfo('name') }}
+                                        </span>
+                                    @endif
+                                </a>
+                                @break
+
+                            @case('navigation')
+                                @if($headerItems)
+                                <nav class="hidden md:flex items-center space-x-6">
+                                    @foreach($headerItems as $item)
+                                        <a href="{{ $item->url }}" class="text-sm font-medium tracking-wide hover:opacity-75 transition-opacity">{{ $item->title }}</a>
+                                    @endforeach
+                                </nav>
+                                @endif
+                                @break
+
+                            @case('cta')
+                                @php $cta = $module; @endphp
+                                @if(!empty($cta['link']))
+                                    <a href="{{ $cta['link'] }}" class="hidden md:inline-flex items-center justify-center px-5 py-2 text-sm font-medium rounded-md shadow-sm transition-colors 
+                                        {{ ($cta['style'] ?? 'primary') === 'outline' 
+                                            ? 'border-2 border-current hover:bg-opacity-10 hover:bg-white' 
+                                            : 'border border-transparent text-white bg-primary hover:bg-opacity-90' }}">
+                                        {{ $cta['label'] ?: 'Click Here' }}
+                                    </a>
+                                @endif
+                                @break
+
+                            @case('search')
+                                <button class="p-2 hover:opacity-75 transition-opacity" aria-label="Search">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                </button>
+                                @break
+
+                        @endswitch
+                    @endforeach
+                @endif
+                
+                @if($colName === 'center')
+                    </div>
+                @endif
+            </div>
+          @endforeach
+
+          <!-- Mobile Toggle (Always Fixed Right for now) -->
+          <div class="md:hidden absolute right-4 z-20">
+              <button id="menu-toggle" class="p-2" aria-label="Menü öffnen">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              </button>
+          </div>
+
       </div>
       
-      <!-- Mobile Navigation -->
-      <!-- Mobile Navigation -->
-      @if($headerItems)
-      <nav id="mobile-menu" class="mobile-menu hidden md:hidden pb-4">
-          <div class="flex flex-col space-y-3">
-            @foreach($headerItems as $item)
-              <a href="{{ $item->url }}" class="text-sm tracking-wide hover:text-gray-600 transition-colors py-2">{{ $item->title }}</a>
-            @endforeach
+      <!-- Mobile Navigation Overlay -->
+      <nav id="mobile-menu" class="mobile-menu hidden fixed inset-0 bg-white z-40 pt-20 px-6 overflow-y-auto">
+          <div class="flex flex-col space-y-4 text-center">
+            @if($headerItems)
+                @foreach($headerItems as $item)
+                <a href="{{ $item->url }}" class="text-lg font-medium text-gray-900 py-2 border-b border-gray-100">{{ $item->title }}</a>
+                @endforeach
+            @endif
           </div>
+          <button id="menu-close" class="absolute top-5 right-5 p-2" aria-label="Close Menu">
+             <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
       </nav>
-      @endif
   </div>
 </header>

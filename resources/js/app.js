@@ -13,3 +13,21 @@ if (menuToggle && mobileMenu) {
   });
 }
 
+// Header Scroll Effect (Transparent -> White)
+const header = document.getElementById('main-header');
+if (header && header.hasAttribute('data-transparent')) {
+    const onScroll = () => {
+        if (window.scrollY > 10) {
+            header.classList.remove('bg-transparent', 'text-white', 'border-none');
+            header.classList.add('bg-white', 'text-primary', 'shadow-md');
+        } else {
+            header.classList.add('bg-transparent', 'text-white', 'border-none');
+            header.classList.remove('bg-white', 'text-primary', 'shadow-md');
+        }
+    };
+    
+    window.addEventListener('scroll', onScroll, { passive: true });
+    // Check initially
+    onScroll(); 
+}
+

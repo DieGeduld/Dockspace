@@ -923,6 +923,122 @@ add_action('acf/init', function() {
                 ],
             ],
 
+            // Message: Header Options
+            [
+                'key' => 'field_msg_header_options',
+                'label' => __('Header Configuration', 'dockspace'),
+                'name' => '',
+                'type' => 'message',
+            ],
+            [
+                'key' => 'field_header_sticky',
+                'label' => __('Sticky Header', 'dockspace'),
+                'name' => 'header_sticky',
+                'type' => 'true_false',
+                'ui' => 1,
+            ],
+            [
+                'key' => 'field_header_transparent',
+                'label' => __('Transparent Header', 'dockspace'),
+                'instructions' => __('Only applies when Hero module is at the top.', 'dockspace'),
+                'name' => 'header_transparent',
+                'type' => 'true_false',
+                'ui' => 1,
+            ],
+            
+            // HEADER BUILDER COLUMNS
+            [
+                'key' => 'field_msg_header_builder',
+                'label' => __('Header Builder', 'dockspace'),
+                'name' => '',
+                'type' => 'message',
+                'message' => __('Define the content for the Left, Center, and Right areas of the header.', 'dockspace'),
+            ],
+
+            // LEFT COLUMN
+            [
+                'key' => 'field_header_left_col',
+                'label' => __('Left Column', 'dockspace'),
+                'name' => 'header_left',
+                'type' => 'flexible_content',
+                'button_label' => __('Add Element', 'dockspace'),
+                'layouts' => $header_modules = [
+                    'layout_h_logo' => [
+                        'key' => 'layout_h_logo',
+                        'name' => 'logo',
+                        'label' => __('Logo', 'dockspace'),
+                        'display' => 'block',
+                        'sub_fields' => [], // Uses global logo settings
+                    ],
+                    'layout_h_nav' => [
+                        'key' => 'layout_h_nav',
+                        'name' => 'navigation',
+                        'label' => __('Navigation Menu', 'dockspace'),
+                        'display' => 'block',
+                        'sub_fields' => [], // Uses Default Header Menu
+                    ],
+                    'layout_h_cta' => [
+                        'key' => 'layout_h_cta',
+                        'name' => 'cta',
+                        'label' => __('Button / CTA', 'dockspace'),
+                        'display' => 'block',
+                        'sub_fields' => [
+                           [
+                                'key' => 'field_h_cta_label',
+                                'label' => 'Label',
+                                'name' => 'label',
+                                'type' => 'text',
+                                'default_value' => 'Get Started',
+                           ],
+                           [
+                                'key' => 'field_h_cta_link',
+                                'label' => 'Link',
+                                'name' => 'link',
+                                'type' => 'url',
+                           ],
+                           [
+                                'key' => 'field_h_cta_style',
+                                'label' => 'Style',
+                                'name' => 'style',
+                                'type' => 'select',
+                                'choices' => ['primary' => 'Primary (Filled)', 'outline' => 'Outline'],
+                                'default_value' => 'primary',
+                           ]
+                        ],
+                    ],
+                    'layout_h_search' => [
+                        'key' => 'layout_h_search',
+                        'name' => 'search',
+                        'label' => __('Search Icon', 'dockspace'),
+                        'display' => 'block',
+                        'sub_fields' => [],
+                    ],
+                ],
+                'wrapper' => ['width' => '33'],
+            ],
+
+            // CENTER COLUMN
+            [
+                'key' => 'field_header_center_col',
+                'label' => __('Center Column', 'dockspace'),
+                'name' => 'header_center',
+                'type' => 'flexible_content',
+                'button_label' => __('Add Element', 'dockspace'),
+                'layouts' => $header_modules, // Reuse layouts
+                'wrapper' => ['width' => '33'],
+            ],
+
+            // RIGHT COLUMN
+            [
+                'key' => 'field_header_right_col',
+                'label' => __('Right Column', 'dockspace'),
+                'name' => 'header_right',
+                'type' => 'flexible_content',
+                'button_label' => __('Add Element', 'dockspace'),
+                'layouts' => $header_modules, // Reuse layouts
+                'wrapper' => ['width' => '33'],
+            ],
+
             // TAB: Farben
             [
                 'key' => 'field_tab_colors',
