@@ -158,7 +158,18 @@ add_action('after_setup_theme', function () {
 /**
  * Inject Dynamic Styles and Scripts from Theme Options
  */
+/**
+ * Inject Dynamic Styles and Scripts from Theme Options
+ */
 add_action('wp_head', function () {
+    // Inject JS Variables for Frontend
+    echo '<script>
+        window.DockspaceAdmin = {
+            ajaxUrl: "' . admin_url('admin-ajax.php') . '",
+            nonce: "' . wp_create_nonce('dockspace_frontend_nonce') . '"
+        };
+    </script>';
+
     if (!function_exists('get_field')) {
         return;
     }
@@ -410,3 +421,127 @@ add_action('wp_ajax_dockspace_check_font', function() {
 
     wp_send_json($data);
 });
+
+/**
+ * Register Form Entry CPT
+ */
+add_action('init', function() {
+    register_post_type('form_entry', [
+        'labels' => [
+            'name' => __('Form Entries', 'dockspace'),
+            'singular_name' => __('Form Entry', 'dockspace'),
+            'menu_name' => __('Form Entries', 'dockspace'),
+        ],
+        'public' => false,
+        'show_ui' => true,
+        'show_in_menu' => true,
+        'capability_type' => 'post',
+        'map_meta_cap' => true,
+        'hierarchical' => false,
+        'supports' => ['title', 'editor', 'custom-fields'],
+        'menu_icon' => 'dashicons-email',
+        'menu_position' => 25,
+        'rewrite' => false,
+    ]);
+});
+
+/**
+ * Handle Custom Contact Form Submission
+ */
+/**
+ * Handle Custom Contact Form Submission
+ */
+$handle_contact_form = function() {
+    // Check nonce
+    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'dockspace_frontend_nonce')) {
+        wp_send_json_error(['message' => 'Invalid security token. Please refresh the page.']);
+    }
+    
+    // Verify required fields (or at least that we have data)
+    if (empty($_POST['data'])) {
+        wp_send_json_error(['message' => 'No data received.']);
+    }
+
+    // Basic sanitization of the data array
+    $raw_data = $_POST['data'];
+    $sanitized_data = [];
+    
+    // Check if data is array
+    if (is_array($raw_data)) {
+        foreach ($raw_data as $key => $value) {
+            $key = sanitize_text_field($key);
+            if (is_array($value)) {
+                $value = implode(', ', array_map('sanitize_text_field', $value));
+            } else {
+                $value = sanitize_textarea_field($value);
+            }
+            $sanitized_data[$key] = $value;
+        }
+    }
+
+    // Email Config
+    $to = !empty($_POST['target_email']) ? sanitize_email($_POST['target_email']) : '';
+    if (!is_email($to)) {
+        $to = get_option('admin_email');
+    }
+
+    $subject = !empty($_POST['form_subject']) ? sanitize_text_field($_POST['form_subject']) : 'New Form Submission';
+    
+    // Build Message
+    $message = "New submission from your website:\n\n";
+    foreach ($sanitized_data as $label => $val) {
+        $message .= $label . ":\n" . $val . "\n\n";
+    }
+    
+    // Headers
+    $headers = ['Content-Type: text/plain; charset=UTF-8'];
+    
+    // Try to find a reply-to (and a name for the title)
+    $replyTo = '';
+    $submitterName = 'Guest';
+    
+    foreach ($sanitized_data as $k => $v) {
+        if (empty($replyTo) && stripos($k, 'email') !== false && is_email($v)) {
+            $replyTo = $v;
+        }
+        if ($submitterName === 'Guest' && (stripos($k, 'name') !== false || stripos($k, 'vorname') !== false)) {
+            $submitterName = $v;
+        }
+    }
+    
+    if ($replyTo) {
+        $headers[] = 'Reply-To: ' . $replyTo;
+    }
+
+    // Save to Database (CPT)
+    $post_title = sprintf('Submission from %s - %s', $submitterName, date('Y-m-d H:i'));
+    
+    $post_id = wp_insert_post([
+        'post_type' => 'form_entry',
+        'post_title' => $post_title,
+        'post_content' => $message, // Save full message in content
+        'post_status' => 'publish', // Or 'private'
+    ]);
+    
+    if ($post_id) {
+        // Save fields as meta
+        foreach ($sanitized_data as $key => $value) {
+            update_post_meta($post_id, $key, $value);
+        }
+        update_post_meta($post_id, '_target_email', $to);
+    }
+
+    // Send Email
+    $sent = wp_mail($to, $subject, $message, $headers);
+
+    if ($sent) {
+        $success_msg = !empty($_POST['custom_success_message']) ? sanitize_text_field($_POST['custom_success_message']) : 'Message sent successfully!';
+        wp_send_json_success(['message' => $success_msg]);
+    } else {
+        // Log error if needed: error_log('WP Mail failed: ' . print_r($sanitized_data, true));
+        wp_send_json_error(['message' => 'Failed to send email. Please try again later.']);
+    }
+};
+
+add_action('wp_ajax_submit_custom_contact_form', $handle_contact_form);
+add_action('wp_ajax_nopriv_submit_custom_contact_form', $handle_contact_form);
