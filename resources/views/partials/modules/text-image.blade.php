@@ -60,14 +60,31 @@
       {{-- Image --}}
       <div class="{{ $layout === 'text_right' ? 'order-1 md:order-1' : 'order-1 md:order-2' }}">
         @if($image)
-          <div class="{{ $ratio_class }} overflow-hidden rounded-lg">
-            <img 
-              src="{{ $image['url'] }}" 
-              alt="{{ $image['alt'] ?: $headline }}"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            >
-          </div>
+             @php
+                $enableLightbox = get_sub_field('enable_lightbox');
+                // Unique ID for lightbox gallery if multiple on page? text-image usually single image.
+                $lightboxId = 'lightbox-' . uniqid();
+             @endphp
+
+            <div class="{{ $ratio_class }} overflow-hidden item-image">
+                @if($enableLightbox)
+                    <a href="{{ $image['url'] }}" data-fslightbox="{{ $lightboxId }}" class="block w-full h-full cursor-zoom-in">
+                        <img 
+                          src="{{ $image['url'] }}" 
+                          alt="{{ $image['alt'] ?: $headline }}"
+                          class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                          loading="lazy"
+                        >
+                    </a>
+                @else
+                    <img 
+                      src="{{ $image['url'] }}" 
+                      alt="{{ $image['alt'] ?: $headline }}"
+                      class="w-full h-full object-cover"
+                      loading="lazy"
+                    >
+                @endif
+            </div>
         @else
           <div class="{{ $ratio_class }} bg-gray-200 flex items-center justify-center rounded-lg">
             <span class="text-gray-400 text-sm">Bild Placeholder</span>

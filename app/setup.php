@@ -265,6 +265,10 @@ add_action('wp_head', function () {
     // Page Transitions
     $page_transitions = get_field('page_transitions', 'option');
 
+    // Global Image Settings
+    $img_rounded = get_field('image_rounded_corners', 'option');
+    $img_radius = $img_rounded ? '8px' : '0';
+
     // Button Style Logic
     $btn_bg = 'var(--theme-color-primary)';
     $btn_text = '#ffffff';
@@ -300,10 +304,13 @@ add_action('wp_head', function () {
         --theme-btn-shadow: {$btn_shadow_val};
         --theme-btn-bg: {$btn_bg};
         --theme-btn-text: {$btn_text};
-        --theme-btn-border: {$btn_border};
+        --theme-btn-hover-border: {$btn_border}; // Same as default, changes on hover if needed
         --theme-btn-hover-filter: {$btn_hover_filter};
+
+        /* Images */
+        --theme-img-radius: {$img_radius};
         
-        /* Containers */
+        /* Layout */
         --theme-container-narrow: {$container_narrow}px;
         --theme-container-wide: {$container_wide}px;
     }

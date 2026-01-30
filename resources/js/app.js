@@ -31,3 +31,5 @@ if (header && header.hasAttribute('data-transparent')) {
     onScroll(); 
 }
 
+// Lightbox
+import 'fslightbox';

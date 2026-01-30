@@ -173,6 +173,14 @@ add_action('acf/init', function() {
                                 'preview_size' => 'medium',
                             ],
                             [
+                                'key' => 'field_ti_lightbox',
+                                'label' => __('Enable Lightbox', 'dockspace'),
+                                'name' => 'enable_lightbox',
+                                'type' => 'true_false',
+                                'default_value' => 1,
+                                'ui' => 1,
+                            ],
+                            [
                                 'key' => 'field_ti_tab_settings',
                                 'label' => __('Settings', 'dockspace'),
                                 'type' => 'tab',
@@ -1766,6 +1774,16 @@ add_action('acf/init', function() {
                 'append' => 'px',
                 'default_value' => 1280,
                 'wrapper' => ['width' => '50'],
+            ],
+
+            [
+                'key' => 'field_image_rounded_corners',
+                'label' => __('Rounded Corners for Images', 'dockspace'),
+                'instructions' => __('Applies rounded corners to content images in modules.', 'dockspace'),
+                'name' => 'image_rounded_corners',
+                'type' => 'true_false',
+                'default_value' => 1,
+                'ui' => 1,
             ],
 
             // TAB: Footer

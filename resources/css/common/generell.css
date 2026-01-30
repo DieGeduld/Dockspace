@@ -35,6 +35,14 @@ img {
     @apply max-w-full h-auto;
 }
 
+/* Global rounded corners for module images */
+.module-image img,
+.module-text-image img,
+.module-text-image .item-image,
+.img-rounded {
+    border-radius: var(--theme-img-radius, 0);
+}
+
 /* Link defaults */
 a {
     @apply transition-colors duration-200;
