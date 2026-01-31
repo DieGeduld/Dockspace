@@ -37,7 +37,10 @@
   }
   
   $overlay_decimal = $overlay_opacity / 100;
-  $slider_transition = $options['slider_transition'] ?? get_sub_field('slider_transition') ?? 'fade';
+  $slider_speed = $options['slider_speed'] ?? 1000;
+  $slider_autoplay = $options['slider_autoplay'] ?? 5000;
+  $slider_navigation = $options['slider_navigation'] ?? true;
+  $slider_pagination = $options['slider_pagination'] ?? true;
 @endphp
 
 <section class="module-hero relative w-full {{ $height_class }} overflow-hidden">
@@ -55,7 +58,14 @@
     </video>
 
   @elseif($media_type === 'slider' && $gallery)
-     <div class="swiper hero-swiper absolute inset-0 w-full h-full" data-effect="{{ $slider_transition }}">
+     <div 
+        class="swiper hero-swiper absolute inset-0 w-full h-full" 
+        data-effect="{{ $slider_transition }}"
+        data-speed="{{ $slider_speed }}"
+        data-autoplay="{{ $slider_autoplay }}"
+        data-navigation="{{ $slider_navigation ? 'true' : 'false' }}"
+        data-pagination="{{ $slider_pagination ? 'true' : 'false' }}"
+     >
         <div class="swiper-wrapper">
             @foreach($gallery as $image)
                 <div class="swiper-slide h-full w-full">
@@ -66,6 +76,15 @@
                 </div>
             @endforeach
         </div>
+        
+        @if($slider_navigation)
+            <div class="swiper-button-next text-white"></div>
+            <div class="swiper-button-prev text-white"></div>
+        @endif
+        
+        @if($slider_pagination)
+            <div class="swiper-pagination"></div>
+        @endif
      </div>
 
     

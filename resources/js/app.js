@@ -87,29 +87,50 @@ if (header && header.hasAttribute('data-transparent')) {
 import 'fslightbox';
 
 // Swiper
+// Swiper
 import Swiper from 'swiper';
-import { Autoplay, EffectFade, EffectCube, EffectCoverflow, EffectFlip } from 'swiper/modules';
+import { Autoplay, EffectFade, EffectCube, EffectCoverflow, EffectFlip, Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 import 'swiper/css/effect-cube';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/effect-flip';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 // Hero Slider Interaction
 const initSliders = () => {
     const swipers = document.querySelectorAll('.hero-swiper');
     swipers.forEach(el => {
         const effect = el.dataset.effect || 'fade';
+        const speed = parseInt(el.dataset.speed) || 1000;
+        const autoplayDelay = parseInt(el.dataset.autoplay) || 5000;
+        const hasNavigation = el.dataset.navigation === 'true';
+        const hasPagination = el.dataset.pagination === 'true';
+        
+        const modules = [Autoplay, EffectFade, EffectCube, EffectCoverflow, EffectFlip, Navigation, Pagination];
         
         new Swiper(el, {
-            modules: [Autoplay, EffectFade, EffectCube, EffectCoverflow, EffectFlip],
+            modules: modules,
             effect: effect,
-            speed: 1000,
+            speed: speed,
             autoplay: {
-                delay: 5000,
+                delay: autoplayDelay,
                 disableOnInteraction: false,
             },
             loop: true,
+            
+            // UI Components
+            navigation: hasNavigation ? {
+                nextEl: el.querySelector('.swiper-button-next'),
+                prevEl: el.querySelector('.swiper-button-prev'),
+            } : false,
+            
+            pagination: hasPagination ? {
+                el: el.querySelector('.swiper-pagination'),
+                clickable: true,
+            } : false,
+
             // Effect configs
             fadeEffect: { crossFade: true },
             coverflowEffect: {

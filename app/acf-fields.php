@@ -135,7 +135,7 @@ add_action('acf/init', function() {
                                             'large' => __('Large (100vh)', 'dockspace'),
                                         ],
                                         'default_value' => 'medium',
-                                            [
+                                        'conditional_logic' => [
                                                 [
                                                     'field' => 'field_hero_image_display_mode',
                                                     'operator' => '==',
@@ -238,9 +238,80 @@ add_action('acf/init', function() {
                                                 ],
                                             ],
                                         ],
+                                        ],
+
+                                    [
+                                        'key' => 'field_hero_slider_speed',
+                                        'label' => __('Transition Speed (ms)', 'dockspace'),
+                                        'name' => 'slider_speed',
+                                        'type' => 'number',
+                                        'default_value' => 1000,
+                                        'display' => 'inline', // Attempt to save space? Actually ACF group handles layout.
+                                        'wrapper' => ['width' => '50'],
+                                        'conditional_logic' => [
+                                            [
+                                                [
+                                                    'field' => 'field_hero_media_type',
+                                                    'operator' => '==',
+                                                    'value' => 'slider',
+                                                ],
+                                            ],
+                                        ],
+                                    ],
+                                    [
+                                        'key' => 'field_hero_slider_autoplay',
+                                        'label' => __('Autoplay Delay (ms)', 'dockspace'),
+                                        'name' => 'slider_autoplay',
+                                        'type' => 'number',
+                                        'default_value' => 5000,
+                                        'wrapper' => ['width' => '50'],
+                                        'conditional_logic' => [
+                                            [
+                                                [
+                                                    'field' => 'field_hero_media_type',
+                                                    'operator' => '==',
+                                                    'value' => 'slider',
+                                                ],
+                                            ],
+                                        ],
+                                    ],
+                                    [
+                                        'key' => 'field_hero_slider_navigation',
+                                        'label' => __('Show Arrows', 'dockspace'),
+                                        'name' => 'slider_navigation',
+                                        'type' => 'true_false',
+                                        'ui' => 1,
+                                        'default_value' => 1,
+                                        'wrapper' => ['width' => '50'],
+                                        'conditional_logic' => [
+                                            [
+                                                [
+                                                    'field' => 'field_hero_media_type',
+                                                    'operator' => '==',
+                                                    'value' => 'slider',
+                                                ],
+                                            ],
+                                        ],
+                                    ],
+                                    [
+                                        'key' => 'field_hero_slider_pagination',
+                                        'label' => __('Show Dots', 'dockspace'),
+                                        'name' => 'slider_pagination',
+                                        'type' => 'true_false',
+                                        'ui' => 1,
+                                        'default_value' => 1,
+                                        'wrapper' => ['width' => '50'],
+                                        'conditional_logic' => [
+                                            [
+                                                [
+                                                    'field' => 'field_hero_media_type',
+                                                    'operator' => '==',
+                                                    'value' => 'slider',
+                                                ],
+                                            ],
+                                        ],
                                     ],
                                 ],
-                                // Options Group visible for all media types now
                             ],
                             [
                                 'key' => 'field_hero_video',
