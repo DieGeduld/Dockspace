@@ -48,6 +48,7 @@ add_action('acf/init', function() {
                                 'type' => 'button_group',
                                 'choices' => [
                                     'image' => __('Image', 'dockspace'),
+                                    'slider' => __('Slider', 'dockspace'),
                                     'video' => __('Video', 'dockspace'),
                                 ],
                                 'default_value' => 'image',
@@ -59,6 +60,10 @@ add_action('acf/init', function() {
                                 'type' => 'image',
                                 'return_format' => 'array',
                                 'preview_size' => 'medium',
+                                'wrapper' => [
+                                    'class' => 'dockspace-focus-target',
+                                    'width' => '66',
+                                ],
                                 'conditional_logic' => [
                                     [
                                         [
@@ -68,6 +73,174 @@ add_action('acf/init', function() {
                                         ],
                                     ],
                                 ],
+                            ],
+                            [
+                                'key' => 'field_hero_gallery',
+                                'label' => __('Background Gallery', 'dockspace'),
+                                'name' => 'background_gallery',
+                                'type' => 'gallery',
+                                'return_format' => 'array',
+                                'preview_size' => 'medium',
+                                'wrapper' => [
+                                    'width' => '66',
+                                ],
+                                'conditional_logic' => [
+                                    [
+                                        [
+                                            'field' => 'field_hero_media_type',
+                                            'operator' => '==',
+                                            'value' => 'slider',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'key' => 'field_hero_options_group',
+                                'label' => __('Options', 'dockspace'),
+                                'name' => 'hero_options',
+                                'type' => 'group',
+                                'layout' => 'block',
+                                'wrapper' => [
+                                    'width' => '33',
+                                ],
+                                'sub_fields' => [
+                                    [
+                                        'key' => 'field_hero_image_display_mode',
+                                        'label' => __('Image Display Mode', 'dockspace'),
+                                        'name' => 'image_display_mode',
+                                        'type' => 'button_group',
+                                        'choices' => [
+                                            'background' => __('Background (Cover)', 'dockspace'),
+                                            'inline' => __('Inline (Natural Height)', 'dockspace'),
+                                        ],
+                                        'default_value' => 'background',
+                                        'conditional_logic' => [
+                                            [
+                                                [
+                                                    'field' => 'field_hero_media_type',
+                                                    'operator' => '==',
+                                                    'value' => 'image',
+                                                ],
+                                            ],
+                                        ],
+                                    ],
+                                    [
+                                        'key' => 'field_hero_height',
+                                        'label' => __('Height', 'dockspace'),
+                                        'name' => 'height',
+                                        'type' => 'select',
+                                        'choices' => [
+                                            'small' => __('Small (50vh)', 'dockspace'),
+                                            'medium' => __('Medium (70vh)', 'dockspace'),
+                                            'large' => __('Large (100vh)', 'dockspace'),
+                                        ],
+                                        'default_value' => 'medium',
+                                            [
+                                                [
+                                                    'field' => 'field_hero_image_display_mode',
+                                                    'operator' => '==',
+                                                    'value' => 'background',
+                                                ],
+                                            ],
+                                            [
+                                                [
+                                                    'field' => 'field_hero_media_type',
+                                                    'operator' => '!=',
+                                                    'value' => 'image', // Show height for Video / Slider
+                                                ],
+                                            ],
+                                    ],
+                                    [
+                                        'key' => 'field_hero_focus_point',
+                                        'label' => __('Image Focus Point', 'dockspace'),
+                                        'name' => 'focus_point',
+                                        'type' => 'text',
+                                        'default_value' => '50% 50%',
+                                        'wrapper' => [
+                                            'class' => 'dockspace-focus-input dockspace-hide-ui',
+                                            'id' => 'dockspace-focus-wrapper-id',
+                                        ],
+                                        'instructions' => __('Click on the image above to set the focal point.', 'dockspace'),
+                                        'conditional_logic' => [
+                                            [
+                                                [
+                                                    'field' => 'field_hero_image_display_mode',
+                                                    'operator' => '==',
+                                                    'value' => 'background',
+                                                ],
+                                            ],
+                                        ],
+                                    ],
+                                    [
+                                        'key' => 'field_hero_overlay_opacity',
+                                        'label' => __('Dark Overlay Opacity', 'dockspace'),
+                                        'name' => 'overlay_opacity',
+                                        'type' => 'range',
+                                        'min' => 0,
+                                        'max' => 100,
+                                        'default_value' => 30,
+                                    ],
+                                    [
+                                        'key' => 'field_hero_enable_parallax',
+                                        'label' => __('Parallax Effect', 'dockspace'),
+                                        'name' => 'enable_parallax',
+                                        'type' => 'true_false',
+                                        'ui' => 1,
+                                        'conditional_logic' => [
+                                            [
+                                                [
+                                                    'field' => 'field_hero_media_type',
+                                                    'operator' => '==',
+                                                    'value' => 'image',
+                                                ],
+                                                [
+                                                    'field' => 'field_hero_image_display_mode',
+                                                    'operator' => '==',
+                                                    'value' => 'background',
+                                                ],
+                                            ],
+                                        ],
+                                    ],
+                                    [
+                                        'key' => 'field_hero_scroll_indicator',
+                                        'label' => __('Scroll Down Indicator', 'dockspace'),
+                                        'name' => 'enable_scroll_indicator',
+                                        'type' => 'true_false',
+                                        'ui' => 1,
+                                    ],
+                                    [
+                                        'key' => 'field_hero_animate_text',
+                                        'label' => __('Animate Text Entrance', 'dockspace'),
+                                        'name' => 'enable_entrance_animation',
+                                        'type' => 'true_false',
+                                        'ui' => 1,
+                                        'default_value' => 1,
+                                    ],
+                                    [
+                                        'key' => 'field_hero_slider_transition',
+                                        'label' => __('Slider Transition', 'dockspace'),
+                                        'name' => 'slider_transition',
+                                        'type' => 'select',
+                                        'choices' => [
+                                            'fade' => __('Fade', 'dockspace'),
+                                            'slide' => __('Slide', 'dockspace'),
+                                            'cube' => __('Cube', 'dockspace'),
+                                            'coverflow' => __('Coverflow', 'dockspace'),
+                                            'flip' => __('Flip', 'dockspace'),
+                                        ],
+                                        'default_value' => 'fade',
+                                        'conditional_logic' => [
+                                            [
+                                                [
+                                                    'field' => 'field_hero_media_type',
+                                                    'operator' => '==',
+                                                    'value' => 'slider',
+                                                ],
+                                            ],
+                                        ],
+                                    ],
+                                ],
+                                // Options Group visible for all media types now
                             ],
                             [
                                 'key' => 'field_hero_video',
@@ -95,31 +268,39 @@ add_action('acf/init', function() {
                                 'rows' => 3,
                             ],
                             [
+                                'key' => 'field_hero_buttons',
+                                'label' => __('Buttons', 'dockspace'),
+                                'name' => 'buttons',
+                                'type' => 'repeater',
+                                'layout' => 'table',
+                                'button_label' => __('Add Button', 'dockspace'),
+                                'sub_fields' => [
+                                    [
+                                        'key' => 'field_hero_btn_link',
+                                        'label' => __('Link', 'dockspace'),
+                                        'name' => 'link',
+                                        'type' => 'link',
+                                    ],
+                                    [
+                                        'key' => 'field_hero_btn_style',
+                                        'label' => __('Style', 'dockspace'),
+                                        'name' => 'style',
+                                        'type' => 'select',
+                                        'choices' => [
+                                            'primary' => __('Primary (Solid)', 'dockspace'),
+                                            'outline' => __('Secondary (Outline)', 'dockspace'),
+                                        ],
+                                        'default_value' => 'primary',
+                                    ],
+                                ],
+                            ],
+                            [
                                 'key' => 'field_hero_tab_settings',
                                 'label' => __('Settings', 'dockspace'),
                                 'type' => 'tab',
                             ],
-                            [
-                                'key' => 'field_hero_height',
-                                'label' => __('Height', 'dockspace'),
-                                'name' => 'height',
-                                'type' => 'select',
-                                'choices' => [
-                                    'small' => __('Small (50vh)', 'dockspace'),
-                                    'medium' => __('Medium (70vh)', 'dockspace'),
-                                    'large' => __('Large (100vh)', 'dockspace'),
-                                ],
-                                'default_value' => 'medium',
-                            ],
-                            [
-                                'key' => 'field_hero_overlay_opacity',
-                                'label' => __('Overlay Opacity', 'dockspace'),
-                                'name' => 'overlay_opacity',
-                                'type' => 'range',
-                                'min' => 0,
-                                'max' => 100,
-                                'default_value' => 30,
-                            ],
+
+
                             [
                                 'key' => 'field_hero_text_color',
                                 'label' => __('Text Color', 'dockspace'),
@@ -277,7 +458,7 @@ add_action('acf/init', function() {
                             ],
                             [
                                 'key' => 'field_bq_overlay_opacity',
-                                'label' => __('Overlay Opacity', 'dockspace'),
+                                'label' => __('Dark Overlay Opacity', 'dockspace'),
                                 'name' => 'overlay_opacity',
                                 'type' => 'range',
                                 'min' => 0,

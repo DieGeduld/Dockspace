@@ -85,3 +85,78 @@ if (header && header.hasAttribute('data-transparent')) {
 
 // Lightbox
 import 'fslightbox';
+
+// Swiper
+import Swiper from 'swiper';
+import { Autoplay, EffectFade, EffectCube, EffectCoverflow, EffectFlip } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/effect-fade';
+import 'swiper/css/effect-cube';
+import 'swiper/css/effect-coverflow';
+import 'swiper/css/effect-flip';
+
+// Hero Slider Interaction
+const initSliders = () => {
+    const swipers = document.querySelectorAll('.hero-swiper');
+    swipers.forEach(el => {
+        const effect = el.dataset.effect || 'fade';
+        
+        new Swiper(el, {
+            modules: [Autoplay, EffectFade, EffectCube, EffectCoverflow, EffectFlip],
+            effect: effect,
+            speed: 1000,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            loop: true,
+            // Effect configs
+            fadeEffect: { crossFade: true },
+            coverflowEffect: {
+                rotate: 50,
+                stretch: 0,
+                depth: 100,
+                modifier: 1,
+                slideShadows: true,
+            },
+            cubeEffect: {
+                shadow: true,
+                slideShadows: true,
+                shadowOffset: 20,
+                shadowScale: 0.94,
+            },
+        });
+    });
+};
+
+// Text Entrance Animation (Simple Intersection Observer)
+const initAnimations = () => {
+    // Select elements with our specific custom class
+    const animatedElements = document.querySelectorAll('.hero-animate-entrance');
+    
+    if(!animatedElements.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Animate in
+                entry.target.classList.remove('opacity-0', 'translate-y-8');
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    animatedElements.forEach(el => {
+        // Prepare initial state
+        // We ensure they start hidden and shifted down
+        el.classList.add('transition-all', 'duration-700', 'ease-out', 'transform');
+        el.classList.add('opacity-0', 'translate-y-8'); // Force state if not present
+        observer.observe(el);
+    });
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    initSliders();
+    initAnimations();
+});
