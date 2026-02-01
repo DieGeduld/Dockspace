@@ -4,12 +4,21 @@ import.meta.glob([
 ]);
 
 // Custom Form Handling
-const handleSubmit = (event) => {
-  event.preventDefault();
-  const form = event.target;
-  const data = new FormData(form);
-  data.append('action', 'submit_custom_contact_form'); // Ensure action is passed
-  data.append('nonce', DockspaceAdmin.nonce); // Reuse nonce or create specific one
+import Pristine from 'pristinejs';
+
+const handleSubmit = (event, pristine) => {
+    event.preventDefault();
+    const form = event.target;
+
+    const valid = pristine.validate(); // returns true or false
+
+    if (!valid) {
+        return;
+    }
+
+    const data = new FormData(form);
+    data.append('action', 'submit_custom_contact_form'); // Ensure action is passed
+    data.append('nonce', DockspaceAdmin.nonce); // Reuse nonce or create specific one
   
   const feedback = form.querySelector('.form-feedback');
   
@@ -51,7 +60,18 @@ const handleSubmit = (event) => {
 // Bind to forms with class .custom-contact-form
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.custom-contact-form').forEach(form => {
-        form.addEventListener('submit', handleSubmit);
+        // Initialize Pristine
+        const config = {
+            classTo: 'form-group',
+            errorClass: 'has-danger',
+            successClass: 'has-success',
+            errorTextParent: 'form-group',
+            errorTextTag: 'div',
+            errorTextClass: 'text-red-500 text-sm mt-1 animate-pulse' 
+        };
+        const pristine = new Pristine(form, config);
+
+        form.addEventListener('submit', (e) => handleSubmit(e, pristine));
     });
 });
 

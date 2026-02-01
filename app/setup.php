@@ -479,6 +479,20 @@ $handle_contact_form = function() {
         }
     }
 
+    // Validate Required Fields
+    if (!empty($_POST['_required_fields'])) {
+        $required_fields = explode(',', sanitize_text_field($_POST['_required_fields']));
+        foreach ($required_fields as $req_field) {
+            $val = $sanitized_data[$req_field] ?? null;
+            // Check if uploaded file exists for this field (since file inputs might not be in $_POST['data'] if strict)
+            // Actually, for file inputs, we need to check if we processed them or if they are in $_FILES
+            // But simplified check: string value empty?
+            if (empty($val) && empty($_FILES['data']['name'][$req_field])) {
+                 wp_send_json_error(['message' => sprintf('Field "%s" is required.', $req_field)]);
+            }
+        }
+    }
+
     // Handle File Uploads
     $attachments = [];
     $uploaded_files_info = [];

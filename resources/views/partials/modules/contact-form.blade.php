@@ -16,6 +16,8 @@
     'wide' => 'max-w-7xl',
     default => 'max-w-3xl'
   };
+  
+  $required_fields = [];
 @endphp
 
 <section class="module-contact-form py-16 md:py-24 bg-white">
@@ -68,9 +70,14 @@
                         $star = $required ? '<span class="text-red-500">*</span>' : '';
                         $id = 'field_' . uniqid();
                         $placeholder = $field['placeholder'] ?? '';
+                        
+                        // Track required fields for backend validation
+                        if ($required) {
+                            $required_fields[] = $field['label'] ?? 'field';
+                        }
                     @endphp
                     
-                    <div class="{{ $widthClass }}">
+                    <div class="{{ $widthClass }} form-group relative">
                         <label for="{{ $id }}" class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
                             {{ $field['label'] ?? 'Field' }} {!! $star !!}
                         </label>
@@ -108,6 +115,24 @@
                                     $options = explode("\n", $field['options'] ?? '');
                                     $inputType = ($type === 'checkbox') ? 'checkbox' : 'radio';
                                     $nameSuffix = ($inputType === 'checkbox') ? '[]' : '';
+                                    
+                                    // Validation attributes
+                                    $validationAttrs = '';
+                                    if ($required) {
+                                        if ($inputType === 'radio') {
+                                            $validationAttrs = 'required';
+                                        } else {
+                                            // Checkbox
+                                            // Handle empty lines in count
+                                            $validOptionsCount = count(array_filter($options, function($o) { return !empty(trim($o)); }));
+                                            
+                                            if ($validOptionsCount > 1) {
+                                                 $validationAttrs = 'data-pristine-min="1" data-pristine-required-message="' . __('Please select at least one', 'dockspace') . '"';
+                                            } else {
+                                                 $validationAttrs = 'required';
+                                            }
+                                        }
+                                    }
                                 @endphp
                                 <div class="mt-2 space-y-2">
                                     @foreach($options as $opt)
@@ -118,7 +143,7 @@
                                             $optId = $id . '_' . sanitize_title($val);
                                         @endphp
                                         <div class="flex items-center">
-                                            <input id="{{ $optId }}" name="data[{{ $field['label'] ?? 'field' }}]{{ $nameSuffix }}" type="{{ $inputType }}" value="{{ $val }}" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                            <input id="{{ $optId }}" name="data[{{ $field['label'] ?? 'field' }}]{{ $nameSuffix }}" type="{{ $inputType }}" value="{{ $val }}" {!! $validationAttrs !!} class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
                                             <label for="{{ $optId }}" class="ml-2 block text-sm text-gray-900">
                                                 {{ $lbl }}
                                             </label>
@@ -154,6 +179,8 @@
         </div>
         
         <div class="form-feedback hidden mt-4 p-4 rounded bg-gray-100 text-center font-medium"></div>
+        
+        <input type="hidden" name="_required_fields" value="{{ implode(',', $required_fields) }}">
 
     </form>
     
