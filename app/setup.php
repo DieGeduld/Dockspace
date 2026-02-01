@@ -479,6 +479,35 @@ $handle_contact_form = function() {
         }
     }
 
+    // Handle File Uploads
+    $attachments = [];
+    $uploaded_files_info = [];
+
+    if (!empty($_FILES['data'])) {
+        require_once(ABSPATH . 'wp-admin/includes/file.php');
+        
+        $files = $_FILES['data'];
+        foreach ($files['name'] as $key => $value) {
+            if ($files['name'][$key]) {
+                $file = [
+                    'name'     => $files['name'][$key],
+                    'type'     => $files['type'][$key],
+                    'tmp_name' => $files['tmp_name'][$key],
+                    'error'    => $files['error'][$key],
+                    'size'     => $files['size'][$key]
+                ];
+
+                $movefile = wp_handle_upload($file, ['test_form' => false]);
+
+                if ($movefile && !isset($movefile['error'])) {
+                    $attachments[] = $movefile['file']; // Path for wp_mail
+                    $uploaded_files_info[$key] = $movefile['url']; // URL for message/DB
+                    $sanitized_data[$key] = $movefile['url']; // Add to data for saving
+                }
+            }
+        }
+    }
+
     // Email Config
     $to = !empty($_POST['target_email']) ? sanitize_email($_POST['target_email']) : '';
     if (!is_email($to)) {
@@ -529,10 +558,15 @@ $handle_contact_form = function() {
             update_post_meta($post_id, $key, $value);
         }
         update_post_meta($post_id, '_target_email', $to);
+        
+        // Save attachment paths specifically if needed
+        if(!empty($uploaded_files_info)) {
+             update_post_meta($post_id, '_attachments', $uploaded_files_info);
+        }
     }
 
     // Send Email
-    $sent = wp_mail($to, $subject, $message, $headers);
+    $sent = wp_mail($to, $subject, $message, $headers, $attachments);
 
     if ($sent) {
         $success_msg = !empty($_POST['custom_success_message']) ? sanitize_text_field($_POST['custom_success_message']) : 'Message sent successfully!';

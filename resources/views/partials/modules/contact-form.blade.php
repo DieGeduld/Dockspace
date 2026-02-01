@@ -33,7 +33,7 @@
       </div>
     @endif
     
-    <form action="{{ admin_url('admin-ajax.php') }}" method="POST" class="custom-contact-form space-y-6">
+    <form action="{{ admin_url('admin-ajax.php') }}" method="POST" class="custom-contact-form space-y-6" enctype="multipart/form-data">
        
         {{-- Hidden Fields --}}
         <input type="hidden" name="action" value="submit_custom_contact_form">
@@ -58,30 +58,35 @@
             @if($fields)
                 @foreach($fields as $field)
                     @php
-                        $widthClass = ($field['width'] === 'half') ? 'w-full md:w-1/2 px-3 mb-6' : 'w-full px-3 mb-6';
-                        $required = $field['required'];
+                        // Determine type from layout name
+                        $layout = $field['acf_fc_layout'];
+                        $type = str_replace('layout_field_', '', $layout);
+                        
+                        $widthClass = ($field['width'] ?? 'full') === 'half' ? 'w-full md:w-1/2 px-3 mb-6' : 'w-full px-3 mb-6';
+                        $required = $field['required'] ?? false;
                         $reqAttr = $required ? 'required' : '';
                         $star = $required ? '<span class="text-red-500">*</span>' : '';
                         $id = 'field_' . uniqid();
+                        $placeholder = $field['placeholder'] ?? '';
                     @endphp
                     
                     <div class="{{ $widthClass }}">
                         <label for="{{ $id }}" class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                            {{ $field['label'] }} {!! $star !!}
+                            {{ $field['label'] ?? 'Field' }} {!! $star !!}
                         </label>
                         
-                        @switch($field['type'])
+                        @switch($type)
                             @case('textarea')
-                                <textarea id="{{ $id }}" name="data[{{ $field['label'] }}]" rows="5" placeholder="{{ $field['placeholder'] }}" {{ $reqAttr }} class="appearance-none block w-full bg-gray-100 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-primary"></textarea>
+                                <textarea id="{{ $id }}" name="data[{{ $field['label'] ?? 'field' }}]" rows="5" placeholder="{{ $placeholder }}" {{ $reqAttr }} class="appearance-none block w-full bg-gray-100 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-primary"></textarea>
                                 @break
                                 
                             @case('select')
                                 @php
-                                    $options = explode("\n", $field['options']);
+                                    $options = explode("\n", $field['options'] ?? '');
                                 @endphp
                                 <div class="relative">
-                                    <select id="{{ $id }}" name="data[{{ $field['label'] }}]" {{ $reqAttr }} class="block appearance-none w-full bg-gray-100 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-primary">
-                                        <option value="">{{ $field['placeholder'] ?: 'Select...' }}</option>
+                                    <select id="{{ $id }}" name="data[{{ $field['label'] ?? 'field' }}]" {{ $reqAttr }} class="block appearance-none w-full bg-gray-100 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-primary">
+                                        <option value="">{{ $placeholder ?: 'Select...' }}</option>
                                         @foreach($options as $opt)
                                             @php
                                                 $parts = explode(':', $opt);
@@ -100,8 +105,8 @@
                             @case('checkbox')
                             @case('radio')
                                 @php
-                                    $options = explode("\n", $field['options']);
-                                    $inputType = ($field['type'] === 'checkbox') ? 'checkbox' : 'radio';
+                                    $options = explode("\n", $field['options'] ?? '');
+                                    $inputType = ($type === 'checkbox') ? 'checkbox' : 'radio';
                                     $nameSuffix = ($inputType === 'checkbox') ? '[]' : '';
                                 @endphp
                                 <div class="mt-2 space-y-2">
@@ -113,7 +118,7 @@
                                             $optId = $id . '_' . sanitize_title($val);
                                         @endphp
                                         <div class="flex items-center">
-                                            <input id="{{ $optId }}" name="data[{{ $field['label'] }}]{{ $nameSuffix }}" type="{{ $inputType }}" value="{{ $val }}" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                            <input id="{{ $optId }}" name="data[{{ $field['label'] ?? 'field' }}]{{ $nameSuffix }}" type="{{ $inputType }}" value="{{ $val }}" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
                                             <label for="{{ $optId }}" class="ml-2 block text-sm text-gray-900">
                                                 {{ $lbl }}
                                             </label>
@@ -122,8 +127,12 @@
                                 </div>
                                 @break
                                 
+                            @case('file')
+                                <input id="{{ $id }}" type="file" name="data[{{ $field['label'] ?? 'field' }}]" {{ $reqAttr }} class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-opacity-90 transition-all cursor-pointer bg-gray-50 border border-gray-200 rounded">
+                                @break
+
                             @default {{-- text, email, tel --}}
-                                <input id="{{ $id }}" type="{{ $field['type'] }}" name="data[{{ $field['label'] }}]" placeholder="{{ $field['placeholder'] }}" {{ $reqAttr }} class="appearance-none block w-full bg-gray-100 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-primary">
+                                <input id="{{ $id }}" type="{{ $type }}" name="data[{{ $field['label'] ?? 'field' }}]" placeholder="{{ $placeholder }}" {{ $reqAttr }} class="appearance-none block w-full bg-gray-100 text-gray-700 border border-gray-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white focus:border-primary">
                         @endswitch
                     </div>
                 @endforeach

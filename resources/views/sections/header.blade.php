@@ -29,6 +29,19 @@
     } else {
         $headerClasses .= ' bg-white text-primary';
     }
+
+    // Check for Full Width Layouts in Columns to adjust containers
+    $fullWidthCols = [];
+    foreach($columns as $key => $rows) {
+        $fullWidthCols[$key] = false;
+        if($rows) {
+            foreach($rows as $m) {
+                if(($m['acf_fc_layout'] == 'navigation') && ($m['width_behavior'] ?? '') === 'full') {
+                    $fullWidthCols[$key] = true;
+                }
+            }
+        }
+    }
 @endphp
 
 <header class="{{ $headerClasses }}" id="main-header" {{ $transparent ? 'data-transparent="true"' : '' }}>
@@ -39,15 +52,22 @@
             @php 
                 $modules = $columns[$colName]; 
                 $alignClass = match($colName) {
-                    'left' => 'justify-start mr-auto',
+                    'left' => $fullWidthCols['left'] ? 'flex-1' : 'justify-start mr-auto',
                     'center' => 'justify-center mx-auto absolute left-0 right-0 pointer-events-none', // Absolute center to avoid shifting
-                    'right' => 'justify-end ml-auto',
+                    'right' => $fullWidthCols['right'] ? 'flex-1' : 'justify-end ml-auto',
                 };
             @endphp
 
             <div class="flex items-center {{ $alignClass }} h-full gap-4 {{ $colName === 'center' ? '' : 'relative z-10' }}">
                 @if($colName === 'center')
-                    <div class="pointer-events-auto flex items-center gap-4">
+                    @php
+                       $centerInnerClass = 'pointer-events-auto flex items-center gap-4';
+                       if($fullWidthCols['center']) {
+                           // If center has full width nav, make it span the container width
+                           $centerInnerClass .= ' w-full max-w-7xl mx-auto px-4 justify-between';
+                       }
+                    @endphp
+                    <div class="{{ $centerInnerClass }}">
                 @endif
 
                 @if($modules)
@@ -67,10 +87,19 @@
                                 @break
 
                             @case('navigation')
+                                @php
+                                    $isFullWidth = ($module['width_behavior'] ?? 'auto') === 'full';
+                                    $navClass = 'hidden md:flex items-center';
+                                    if ($isFullWidth) {
+                                        $navClass .= ' flex-1 w-full justify-between';
+                                    } else {
+                                        $navClass .= ' space-x-6';
+                                    }
+                                @endphp
                                 @if($headerItems)
-                                <nav class="hidden md:flex items-center space-x-6">
+                                <nav class="{{ $navClass }}">
                                     @foreach($headerItems as $item)
-                                        <a href="{{ $item->url }}" class="text-sm font-medium tracking-wide hover:opacity-75 transition-opacity">{{ $item->title }}</a>
+                                        <a href="{{ $item->url }}" class="text-sm font-medium tracking-wide hover:opacity-75 transition-opacity whitespace-nowrap">{{ $item->title }}</a>
                                     @endforeach
                                 </nav>
                                 @endif
