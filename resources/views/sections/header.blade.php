@@ -8,7 +8,7 @@
     // Logic: Transparent header requires Hero module at the top
     if ($transparent) {
         $modules = get_field('modules');
-        if (empty($modules) || $modules[0]['acf_fc_layout'] !== 'layout_hero') {
+        if (empty($modules) || $modules[0]['acf_fc_layout'] !== 'hero') {
             $transparent = false;
         }
     }
