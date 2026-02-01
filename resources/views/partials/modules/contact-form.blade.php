@@ -89,9 +89,9 @@
                                         <option value="">{{ $placeholder ?: 'Select...' }}</option>
                                         @foreach($options as $opt)
                                             @php
-                                                $parts = explode(':', $opt);
-                                                $val = trim($parts[0]);
-                                                $lbl = isset($parts[1]) ? trim($parts[1]) : $val;
+                                                $val = trim($opt);
+                                                if(empty($val)) continue;
+                                                $lbl = $val;
                                             @endphp
                                             <option value="{{ $val }}">{{ $lbl }}</option>
                                         @endforeach
@@ -112,9 +112,9 @@
                                 <div class="mt-2 space-y-2">
                                     @foreach($options as $opt)
                                         @php
-                                            $parts = explode(':', $opt);
-                                            $val = trim($parts[0]);
-                                            $lbl = isset($parts[1]) ? trim($parts[1]) : $val;
+                                            $val = trim($opt);
+                                            if(empty($val)) continue;
+                                            $lbl = $val;
                                             $optId = $id . '_' . sanitize_title($val);
                                         @endphp
                                         <div class="flex items-center">
@@ -128,7 +128,15 @@
                                 @break
                                 
                             @case('file')
-                                <input id="{{ $id }}" type="file" name="data[{{ $field['label'] ?? 'field' }}]" {{ $reqAttr }} class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-opacity-90 transition-all cursor-pointer bg-gray-50 border border-gray-200 rounded">
+                                @php
+                                    $allowedMap = [
+                                        'all' => '.jpg,.jpeg,.png,.gif,.pdf,.doc,.docx,.txt',
+                                        'images' => '.jpg,.jpeg,.png,.gif',
+                                        'docs' => '.pdf,.doc,.docx,.txt'
+                                    ];
+                                    $accept = $allowedMap[$field['allowed_types'] ?? 'all'] ?? '';
+                                @endphp
+                                <input id="{{ $id }}" type="file" name="data[{{ $field['label'] ?? 'field' }}]" accept="{{ $accept }}" {{ $reqAttr }} class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-opacity-90 transition-all cursor-pointer bg-gray-50 border border-gray-200 rounded">
                                 @break
 
                             @default {{-- text, email, tel --}}

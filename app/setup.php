@@ -497,12 +497,27 @@ $handle_contact_form = function() {
                     'size'     => $files['size'][$key]
                 ];
 
-                $movefile = wp_handle_upload($file, ['test_form' => false]);
+                // Security: Generate a random filename
+                $original_name = $files['name'][$key];
+                $file_ext = pathinfo($original_name, PATHINFO_EXTENSION);
+                $random_name = md5(uniqid() . microtime()) . '.' . $file_ext;
+                $file['name'] = $random_name; // Rename the file in the array
+
+                $upload_overrides = [
+                    'test_form' => false,
+                    // 'mimes' => ... // Use WP defaults (allows common types, blocks .php/.exe)
+                ];
+
+                $movefile = wp_handle_upload($file, $upload_overrides);
 
                 if ($movefile && !isset($movefile['error'])) {
                     $attachments[] = $movefile['file']; // Path for wp_mail
                     $uploaded_files_info[$key] = $movefile['url']; // URL for message/DB
-                    $sanitized_data[$key] = $movefile['url']; // Add to data for saving
+                    $sanitized_data[$key] = $original_name . "\n" . $movefile['url']; // Add to data for saving
+                } else {
+                    // Capture error for the email/admin to begin debugging
+                    $error_msg = isset($movefile['error']) ? $movefile['error'] : 'Unknown upload error';
+                    $sanitized_data[$key] = 'Upload Failed: ' . $error_msg;
                 }
             }
         }

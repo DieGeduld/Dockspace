@@ -1063,8 +1063,21 @@ add_action('acf/init', function() {
                                         'display' => 'block',
                                         'sub_fields' => [
                                             ['key' => 'field_ff_label', 'label' => 'Label', 'name' => 'label', 'type' => 'text', 'required' => 1, 'wrapper' => ['width' => '50']],
-                                            ['key' => 'field_ff_req', 'label' => 'Required', 'name' => 'required', 'type' => 'true_false', 'ui' => 1, 'wrapper' => ['width' => '33']],
-                                            ['key' => 'field_ff_width', 'label' => 'Width', 'name' => 'width', 'type' => 'select', 'choices' => ['full'=>'Full', 'half'=>'Half'], 'default_value' => 'full', 'wrapper' => ['width' => '33']],
+                                            ['key' => 'field_ff_req', 'label' => 'Required', 'name' => 'required', 'type' => 'true_false', 'ui' => 1, 'wrapper' => ['width' => '25']],
+                                            ['key' => 'field_ff_width', 'label' => 'Width', 'name' => 'width', 'type' => 'select', 'choices' => ['full'=>'Full', 'half'=>'Half'], 'default_value' => 'full', 'wrapper' => ['width' => '25']],
+                                            [
+                                                'key' => 'field_ff_types',
+                                                'label' => __('Allowed File Types', 'dockspace'),
+                                                'name' => 'allowed_types',
+                                                'type' => 'select',
+                                                'choices' => [
+                                                    'all' => __('All Supported Types', 'dockspace'),
+                                                    'images' => __('Images only (jpg, png, gif)', 'dockspace'),
+                                                    'docs' => __('Documents only (pdf, doc, docx)', 'dockspace'),
+                                                ],
+                                                'default_value' => 'all',
+                                                'wrapper' => ['width' => '100'],
+                                            ]
                                         ],
                                     ],
                                     'layout_field_select' => [
@@ -1077,7 +1090,7 @@ add_action('acf/init', function() {
                                             ['key' => 'field_fs_place', 'label' => 'Placeholder (Empty Option)', 'name' => 'placeholder', 'type' => 'text', 'wrapper' => ['width' => '50']],
                                             ['key' => 'field_fs_req', 'label' => 'Required', 'name' => 'required', 'type' => 'true_false', 'ui' => 1, 'wrapper' => ['width' => '33']],
                                             ['key' => 'field_fs_width', 'label' => 'Width', 'name' => 'width', 'type' => 'select', 'choices' => ['full'=>'Full', 'half'=>'Half'], 'default_value' => 'full', 'wrapper' => ['width' => '33']],
-                                            ['key' => 'field_fs_opts', 'label' => 'Options', 'name' => 'options', 'type' => 'textarea', 'rows' => 3, 'instructions' => 'One per line. value : Label'],
+                                            ['key' => 'field_fs_opts', 'label' => 'Options', 'name' => 'options', 'type' => 'textarea', 'rows' => 3, 'instructions' => 'One option per line.'],
                                         ],
                                     ],
                                     'layout_field_checkbox' => [
@@ -1089,7 +1102,7 @@ add_action('acf/init', function() {
                                             ['key' => 'field_fc_label', 'label' => 'Label', 'name' => 'label', 'type' => 'text', 'required' => 1, 'wrapper' => ['width' => '50']],
                                             ['key' => 'field_fc_req', 'label' => 'Required', 'name' => 'required', 'type' => 'true_false', 'ui' => 1, 'wrapper' => ['width' => '33']],
                                             ['key' => 'field_fc_width', 'label' => 'Width', 'name' => 'width', 'type' => 'select', 'choices' => ['full'=>'Full', 'half'=>'Half'], 'default_value' => 'full', 'wrapper' => ['width' => '33']],
-                                            ['key' => 'field_fc_opts', 'label' => 'Options', 'name' => 'options', 'type' => 'textarea', 'rows' => 3, 'instructions' => 'One per line. value : Label'],
+                                            ['key' => 'field_fc_opts', 'label' => 'Options', 'name' => 'options', 'type' => 'textarea', 'rows' => 3, 'instructions' => 'One option per line.'],
                                         ],
                                     ],
                                     'layout_field_radio' => [
@@ -1101,7 +1114,7 @@ add_action('acf/init', function() {
                                             ['key' => 'field_fr_label', 'label' => 'Label', 'name' => 'label', 'type' => 'text', 'required' => 1, 'wrapper' => ['width' => '50']],
                                             ['key' => 'field_fr_req', 'label' => 'Required', 'name' => 'required', 'type' => 'true_false', 'ui' => 1, 'wrapper' => ['width' => '33']],
                                             ['key' => 'field_fr_width', 'label' => 'Width', 'name' => 'width', 'type' => 'select', 'choices' => ['full'=>'Full', 'half'=>'Half'], 'default_value' => 'full', 'wrapper' => ['width' => '33']],
-                                            ['key' => 'field_fr_opts', 'label' => 'Options', 'name' => 'options', 'type' => 'textarea', 'rows' => 3, 'instructions' => 'One per line. value : Label'],
+                                            ['key' => 'field_fr_opts', 'label' => 'Options', 'name' => 'options', 'type' => 'textarea', 'rows' => 3, 'instructions' => 'One option per line.'],
                                         ],
                                     ],
                                 ],
