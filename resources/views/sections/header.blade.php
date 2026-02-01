@@ -4,6 +4,14 @@
     // Check page specific setting first, fallback to option
     $transparent = get_field('header_transparent');
     if($transparent === null) $transparent = get_field('header_transparent', 'option');
+
+    // Logic: Transparent header requires Hero module at the top
+    if ($transparent) {
+        $modules = get_field('modules');
+        if (empty($modules) || $modules[0]['acf_fc_layout'] !== 'layout_hero') {
+            $transparent = false;
+        }
+    }
     
     // Header Columns
     $columns = [
