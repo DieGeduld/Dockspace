@@ -205,6 +205,167 @@ const initAnimations = () => {
     });
 };
 
+// Search Modal
+const searchToggle = document.getElementById('search-toggle');
+const searchModal = document.getElementById('search-modal');
+const searchClose = document.getElementById('search-close');
+const searchInput = searchModal ? searchModal.querySelector('input') : null;
+
+if (searchToggle && searchModal) {
+    const openSearch = () => {
+        searchModal.classList.remove('hidden');
+        // Small delay to allow display:block to apply before opacity transition
+        requestAnimationFrame(() => {
+            searchModal.classList.remove('opacity-0', 'pointer-events-none');
+            searchModal.setAttribute('aria-hidden', 'false');
+            if(searchInput) searchInput.focus();
+        });
+        document.body.style.overflow = 'hidden'; // Prevent scrolling
+    };
+
+    const closeSearch = () => {
+        searchModal.classList.add('opacity-0', 'pointer-events-none');
+        searchModal.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+            searchModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }, 300); // Match transition duration
+    };
+
+    searchToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        openSearch();
+    });
+
+    if (searchClose) {
+        searchClose.addEventListener('click', closeSearch);
+    }
+
+    // Close on ESC
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !searchModal.classList.contains('hidden')) {
+            closeSearch();
+        }
+    });
+
+    // Close on click outside (optional, strict modal maybe better?)
+    // But modal covers screen with bg-black/90
+    searchModal.addEventListener('click', (e) => {
+        if (e.target === searchModal) {
+            closeSearch();
+        }
+    });
+    
+    // Live Search Logic
+    let searchTimeout;
+    const resultsContainer = document.getElementById('search-results');
+    
+    // UI Helpers
+    const showLoading = () => {
+        resultsContainer.innerHTML = `
+            <div class="flex justify-center items-center py-8">
+                <svg class="animate-spin h-8 w-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+            </div>`;
+    };
+
+    // Keyboard Navigation State
+    let selectedIndex = -1;
+    let resultLinks = [];
+
+    const updateSelection = () => {
+        resultLinks.forEach((el, idx) => {
+            if (idx === selectedIndex) {
+                el.classList.add('bg-white/20');
+                el.scrollIntoView({ block: 'nearest' });
+            } else {
+                el.classList.remove('bg-white/20');
+            }
+        });
+    };
+    
+    if (searchInput && resultsContainer) {
+        
+        // Input Handler (Debounced Search)
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.trim();
+            
+            clearTimeout(searchTimeout);
+            selectedIndex = -1; // Reset selection
+            
+            if (term.length < 3) {
+                resultsContainer.innerHTML = '';
+                return;
+            }
+            
+            searchTimeout = setTimeout(() => {
+                showLoading();
+                
+                const formData = new FormData();
+                formData.append('action', 'dockspace_live_search');
+                formData.append('s', term);
+                
+                fetch(DockspaceAdmin.ajaxUrl + '?action=dockspace_live_search&s=' + encodeURIComponent(term))
+                .then(response => response.json())
+                .then(res => {
+                     if (res.success && res.data.length > 0) {
+                         resultsContainer.innerHTML = res.data.map(item => `
+                             <a href="${item.url}" class="search-result-item block p-6 bg-white/10 hover:bg-white/20 rounded-lg transition-colors group focus:outline-none focus:bg-white/20">
+                                <h3 class="text-xl font-bold text-white group-hover:text-primary-light mb-2">${item.title}</h3>
+                                <div class="text-white/70 text-sm line-clamp-2">${item.excerpt}</div>
+                                ${item.date ? `<div class="mt-2 text-xs text-white/40 uppercase tracking-widest">${item.date}</div>` : ''}
+                             </a>
+                         `).join('');
+                         
+                         // refresh list
+                         resultLinks = resultsContainer.querySelectorAll('.search-result-item');
+                         
+                         // Auto-select first result
+                         if (resultLinks.length > 0) {
+                             selectedIndex = 0;
+                             updateSelection();
+                         }
+                     } else {
+                         resultsContainer.innerHTML = '<div class="text-white text-center py-4">No results found.</div>';
+                         resultLinks = [];
+                     }
+                })
+                .catch(err => {
+                    console.error(err);
+                    resultsContainer.innerHTML = '<div class="text-red-400 text-center py-4">Error fetching results.</div>';
+                });
+            }, 500); // Debounce 500ms
+        });
+
+        // Keyboard Handler
+        searchInput.addEventListener('keydown', (e) => {
+            if (!resultLinks.length) return;
+
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                selectedIndex = (selectedIndex + 1) % resultLinks.length;
+                updateSelection();
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                selectedIndex = (selectedIndex - 1 + resultLinks.length) % resultLinks.length;
+                updateSelection();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                e.stopPropagation(); // Stop form submission
+                
+                // If nothing selected, pick the first one
+                const targetIndex = selectedIndex > -1 ? selectedIndex : 0;
+                
+                if (resultLinks[targetIndex]) {
+                    window.location.href = resultLinks[targetIndex].href;
+                }
+            }
+        });
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSliders();
     initAnimations();

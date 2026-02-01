@@ -130,7 +130,7 @@
                                 @break
 
                             @case('search')
-                                <button class="p-2 hover:opacity-75 transition-opacity" aria-label="Search">
+                                <button id="search-toggle" class="p-2 hover:opacity-75 transition-opacity cursor-pointer" aria-label="Search">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                                 </button>
                                 @break
@@ -154,18 +154,46 @@
 
       </div>
       
-      <!-- Mobile Navigation Overlay -->
-      <nav id="mobile-menu" class="mobile-menu hidden fixed inset-0 bg-white z-40 pt-20 px-6 overflow-y-auto">
-          <div class="flex flex-col space-y-4 text-center">
-            @if($headerItems)
-                @foreach($headerItems as $item)
-                <a href="{{ $item->url }}" class="text-lg font-medium text-gray-900 py-2 border-b border-gray-100">{{ $item->title }}</a>
-                @endforeach
-            @endif
+  <nav id="mobile-menu" class="mobile-menu hidden fixed inset-0 bg-white z-40 pt-20 px-6 overflow-y-auto">
+      <div class="flex flex-col space-y-4 text-center">
+        @if($headerItems)
+            @foreach($headerItems as $item)
+            <a href="{{ $item->url }}" class="text-lg font-medium text-gray-900 py-2 border-b border-gray-100">{{ $item->title }}</a>
+            @endforeach
+        @endif
+      </div>
+      <button id="menu-close" class="absolute top-5 right-5 p-2" aria-label="Close Menu">
+         <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+  </nav>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="hidden fixed inset-0 z-[60] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-all duration-300 opacity-0 pointer-events-none" aria-hidden="true">
+      <button id="search-close" class="absolute top-6 right-6 text-white p-2 hover:opacity-75 transition-opacity">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      
+      <div class="w-full max-w-4xl relative">
+          <form role="search" method="get" class="search-form" action="{{ home_url('/') }}">
+              <div class="relative">
+                  <input type="search" 
+                         class="w-full bg-transparent border-b-2 border-white/30 text-3xl md:text-5xl text-white placeholder-white/40 focus:outline-none focus:border-white py-4 pr-12 font-bold tracking-tight text-center" 
+                         placeholder="{{ __('Type and hit enter...', 'dockspace') }}" 
+                         value="{{ get_search_query() }}" 
+                         name="s"
+                         autocomplete="off">
+              </div>
+          </form>
+          
+          <div id="search-results" class="mt-8 grid grid-cols-1 gap-4 max-h-[60vh] overflow-y-auto">
+              <!-- Results will be injected here -->
           </div>
-          <button id="menu-close" class="absolute top-5 right-5 p-2" aria-label="Close Menu">
-             <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-      </nav>
+
+          <div class="text-center mt-4 text-white/50 text-sm">
+              {{ __('Press ESC to close', 'dockspace') }}
+          </div>
+      </div>
   </div>
+
+</div>
 </header>

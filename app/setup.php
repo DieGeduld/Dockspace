@@ -608,3 +608,41 @@ $handle_contact_form = function() {
 
 add_action('wp_ajax_submit_custom_contact_form', $handle_contact_form);
 add_action('wp_ajax_nopriv_submit_custom_contact_form', $handle_contact_form);
+
+/**
+ * Handle Live Search AJAX
+ */
+$handle_live_search = function() {
+    $term = sanitize_text_field($_GET['s'] ?? '');
+    
+    if (empty($term)) {
+        wp_send_json_success([]);
+    }
+
+    $query = new \WP_Query([
+        's' => $term,
+        'post_type' => ['post', 'page'], // Extend if needed products, etc.
+        'post_status' => 'publish',
+        'posts_per_page' => 6,
+    ]);
+
+    $results = [];
+
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $results[] = [
+                'title' => get_the_title(),
+                'url' => get_permalink(),
+                'excerpt' => wp_trim_words(get_the_excerpt(), 15),
+                'date' => get_the_date('M d, Y'),
+            ];
+        }
+        wp_reset_postdata();
+    }
+
+    wp_send_json_success($results);
+};
+
+add_action('wp_ajax_dockspace_live_search', $handle_live_search);
+add_action('wp_ajax_nopriv_dockspace_live_search', $handle_live_search);
