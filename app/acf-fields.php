@@ -1701,6 +1701,9 @@ add_action('acf/init', function() {
                 'name' => 'header_sticky',
                 'type' => 'true_false',
                 'ui' => 1,
+                'wrapper' => [
+                    'width' => '50',
+                ],
             ],
             [
                 'key' => 'field_header_transparent',
@@ -1709,6 +1712,18 @@ add_action('acf/init', function() {
                 'name' => 'header_transparent',
                 'type' => 'true_false',
                 'ui' => 1,
+                'wrapper' => [
+                    'width' => '50',
+                ],
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_header_sticky',
+                            'operator' => '==',
+                            'value' => '1',
+                        ],
+                    ],
+                ],
             ],
             
             // HEADER BUILDER COLUMNS

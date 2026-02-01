@@ -76,13 +76,21 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Mobile Menu Toggle
+// Mobile Menu Toggle
 const menuToggle = document.getElementById('menu-toggle');
+const menuClose = document.getElementById('menu-close');
 const mobileMenu = document.getElementById('mobile-menu');
 
 if (menuToggle && mobileMenu) {
   menuToggle.addEventListener('click', () => {
       mobileMenu.classList.toggle('active');
   });
+}
+
+if (menuClose && mobileMenu) {
+    menuClose.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+    });
 }
 
 // Header Scroll Effect (Transparent -> White)
