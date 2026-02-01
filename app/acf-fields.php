@@ -62,7 +62,7 @@ add_action('acf/init', function() {
                                 'preview_size' => 'medium',
                                 'wrapper' => [
                                     'class' => 'dockspace-focus-target',
-                                    'width' => '66',
+                                    'width' => '50',
                                 ],
                                 'conditional_logic' => [
                                     [
@@ -82,7 +82,8 @@ add_action('acf/init', function() {
                                 'return_format' => 'array',
                                 'preview_size' => 'medium',
                                 'wrapper' => [
-                                    'width' => '66',
+                                    'class' => 'dockspace-focus-target',
+                                    'width' => '50',
                                 ],
                                 'conditional_logic' => [
                                     [
@@ -95,13 +96,36 @@ add_action('acf/init', function() {
                                 ],
                             ],
                             [
+                                'key' => 'field_hero_video',
+                                'label' => __('Background Video', 'dockspace'),
+                                'name' => 'background_video',
+                                'type' => 'file',
+                                'return_format' => 'array',
+                                'library' => 'all',
+                                'min_size' => '',
+                                'max_size' => '',
+                                'mime_types' => 'mp4,webm',
+                                'wrapper' => [
+                                    'width' => '50',
+                                ],
+                                'conditional_logic' => [
+                                    [
+                                        [
+                                            'field' => 'field_hero_media_type',
+                                            'operator' => '==',
+                                            'value' => 'video',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
                                 'key' => 'field_hero_options_group',
                                 'label' => __('Options', 'dockspace'),
                                 'name' => 'hero_options',
                                 'type' => 'group',
                                 'layout' => 'block',
                                 'wrapper' => [
-                                    'width' => '33',
+                                    'width' => '50',
                                 ],
                                 'sub_fields' => [
                                     [
@@ -320,6 +344,9 @@ add_action('acf/init', function() {
                                 'type' => 'file',
                                 'return_format' => 'array',
                                 'mime_types' => 'mp4,webm',
+                                'wrapper' => [
+                                    'width' => '50',
+                                ],
                                 'conditional_logic' => [
                                     [
                                         [

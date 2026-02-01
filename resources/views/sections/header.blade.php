@@ -1,7 +1,9 @@
 @php
     // Theme Options
     $sticky = get_field('header_sticky', 'option');
-    $transparent = get_field('header_transparent', 'option');
+    // Check page specific setting first, fallback to option
+    $transparent = get_field('header_transparent');
+    if($transparent === null) $transparent = get_field('header_transparent', 'option');
     
     // Header Columns
     $columns = [
@@ -22,11 +24,13 @@
 
     // Classes
     $headerClasses = 'z-50 border-b border-gray-100 font-sans transition-all duration-300';
-    $headerClasses .= $sticky ? ' sticky top-0' : ' relative';
     
     if ($transparent) {
-        $headerClasses .= ' absolute top-0 left-0 right-0 bg-transparent border-none text-white';
+        // Transparent: Absolute positioning to overlay content
+        $headerClasses .= ' site-header--transparent absolute top-0 left-0 right-0 bg-transparent border-none text-white';
     } else {
+        // Normal: Sticky or Relative
+        $headerClasses .= $sticky ? ' sticky top-0' : ' relative';
         $headerClasses .= ' bg-white text-primary';
     }
 

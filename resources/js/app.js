@@ -91,10 +91,10 @@ if (header && header.hasAttribute('data-transparent')) {
     const onScroll = () => {
         if (window.scrollY > 10) {
             header.classList.remove('bg-transparent', 'text-white', 'border-none');
-            header.classList.add('bg-white', 'text-primary', 'shadow-md');
+            header.classList.add('bg-white', 'text-primary', 'shadow-md', 'site-header--scrolled');
         } else {
             header.classList.add('bg-transparent', 'text-white', 'border-none');
-            header.classList.remove('bg-white', 'text-primary', 'shadow-md');
+            header.classList.remove('bg-white', 'text-primary', 'shadow-md', 'site-header--scrolled');
         }
     };
     
