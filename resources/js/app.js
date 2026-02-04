@@ -176,6 +176,36 @@ const initSliders = () => {
             },
         });
     });
+
+    // Testimonials Slider
+    const testimonialSwipers = document.querySelectorAll('.testimonials-slider');
+    testimonialSwipers.forEach(el => {
+        new Swiper(el, {
+            modules: [Pagination, Autoplay],
+            slidesPerView: 1,
+            spaceBetween: 30, // gap-8 equivalent
+            loop: true,
+            autoplay: {
+                delay: 6000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: el.querySelector('.swiper-pagination'),
+                clickable: true,
+            },
+            breakpoints: {
+                // Mobile (default) -> 1 is set above
+                // Tablet
+                768: {
+                    slidesPerView: 2,
+                },
+                // Desktop
+                1024: {
+                    slidesPerView: 3,
+                },
+            }
+        });
+    });
 };
 
 // Text Entrance Animation (Simple Intersection Observer)
@@ -366,7 +396,22 @@ if (searchToggle && searchModal) {
     }
 }
 
+// Hero Scroll Indicator
+const initScrollDown = () => {
+    const buttons = document.querySelectorAll('.hero-scroll-down');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const hero = btn.closest('.module-hero');
+            if(hero && hero.nextElementSibling) {
+                hero.nextElementSibling.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     initSliders();
     initAnimations();
+    initScrollDown();
 });

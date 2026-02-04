@@ -153,11 +153,11 @@
   </div>
 
   @if($enable_scroll_indicator)
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce pointer-events-none" style="color: {{ $text_color }}">
+    <button class="hero-scroll-down absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce pointer-events-auto cursor-pointer focus:outline-none" style="color: {{ $text_color }}" aria-label="{{ __('Scroll Down', 'dockspace') }}">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
         </svg>
-    </div>
+    </button>
   @endif
   
 </section>

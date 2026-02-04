@@ -1,15 +1,20 @@
 @php
   $headline = get_sub_field('headline');
-  $items = get_sub_field('items');
+  $items = get_sub_field('items') ?: [];
   $layout = get_sub_field('layout') ?: 'grid';
   $show_rating = get_sub_field('show_rating');
   
-  $columns = min(count($items ?? []), 3);
-  $grid_class = match($columns) {
-    1 => 'md:grid-cols-1 max-w-2xl mx-auto',
-    2 => 'md:grid-cols-2',
-    default => 'md:grid-cols-3'
-  };
+  $count = count($items);
+  
+  // Auto-switch to slider if more than 3 items
+  if ($count > 3) {
+      $layout = 'slider';
+  }
+  
+  // Grid Fallback Classes (Mobile 1, Tablet 2, Desktop 3)
+  $grid_class = 'grid-cols-1'; // Mobile default
+  if ($count >= 2) $grid_class .= ' sm:grid-cols-2';
+  if ($count >= 3) $grid_class .= ' lg:grid-cols-3';
 @endphp
 
 <section class="module-testimonials py-16 md:py-24 bg-white">
